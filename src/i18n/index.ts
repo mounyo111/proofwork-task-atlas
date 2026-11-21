@@ -1,7 +1,7 @@
 /**
  * ProofWork Lingua — interface i18n.
- * SSR always renders the default language; the stored preference is applied after hydration
- * (see usePreferredLanguage) to avoid hydration mismatches.
+ * This is the base instance. The root route clones it per request with the language from the
+ * cookie (see initial-language.ts), so the server and browser render the same language.
  */
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";

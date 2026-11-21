@@ -19,7 +19,6 @@ export const LANGUAGES: LanguageInfo[] = [
 ];
 
 export const DEFAULT_LANGUAGE: LanguageCode = "en";
-export const LANGUAGE_STORAGE_KEY = "proofwork.language";
 
 export function isAvailableLanguage(code: string | null | undefined): code is LanguageCode {
   return LANGUAGES.some((l) => l.code === code && l.status === "available");
@@ -27,4 +26,13 @@ export function isAvailableLanguage(code: string | null | undefined): code is La
 
 export function languageDir(code: string): "ltr" | "rtl" {
   return LANGUAGES.find((l) => l.code === code)?.dir ?? "ltr";
+}
+
+/** Cookie (not localStorage) so the server renders the chosen language and hydration matches. */
+export const LANGUAGE_COOKIE = "proofwork_lang";
+
+export function readLanguageCookie(cookieHeader: string | null | undefined): LanguageCode {
+  const match = (cookieHeader ?? "").match(new RegExp(`(?:^|;\\s*)${LANGUAGE_COOKIE}=([^;]+)`));
+  const value = match?.[1] ? decodeURIComponent(match[1]) : null;
+  return isAvailableLanguage(value) ? value : DEFAULT_LANGUAGE;
 }

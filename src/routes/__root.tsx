@@ -8,11 +8,13 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import "../i18n";
-import { useRestoreLanguage } from "../i18n/use-preferred-language";
+import { I18nextProvider } from "react-i18next";
+import i18n from "../i18n";
+import { getInitialLanguage } from "../i18n/initial-language";
+import { languageDir } from "../i18n/languages";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -76,6 +78,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  beforeLoad: () => ({ language: getInitialLanguage() }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -113,8 +116,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const { language } = Route.useRouteContext();
   return (
-    <html lang="en">
+    <html lang={language} dir={languageDir(language)}>
       <head>
         <HeadContent />
       </head>
@@ -127,13 +131,16 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-  useRestoreLanguage();
+  const { queryClient, language } = Route.useRouteContext();
+  // One instance per request/session: never change the shared base instance's language on the server.
+  const [i18nInstance] = useState(() => i18n.cloneInstance({ lng: language, initAsync: false }));
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-    </QueryClientProvider>
+    <I18nextProvider i18n={i18nInstance}>
+      <QueryClientProvider client={queryClient}>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </QueryClientProvider>
+    </I18nextProvider>
   );
 }

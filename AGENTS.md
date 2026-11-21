@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- i18n: the root route clones the i18next instance per request (language from the `proofwork_lang` cookie) and passes it via `<I18nextProvider>`; never rely on a bare `import "@/i18n"` (package.json sets `sideEffects: false`, so builds drop it) and never call `changeLanguage` on the shared base instance (server requests share it). Store the preference in the cookie, not localStorage, so server and browser render the same language.
