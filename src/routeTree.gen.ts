@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BusinessesRouteImport } from './routes/businesses'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as PioneerRouteImport } from './routes/pioneer'
+import { Route as PioneersRouteImport } from './routes/pioneers'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProductRouteImport } from './routes/product'
+import { Route as RequesterRouteImport } from './routes/requester'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as TermsRouteImport } from './routes/terms'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessesRoute = BusinessesRouteImport.update({
+  id: '/businesses',
+  path: '/businesses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PioneerRoute = PioneerRouteImport.update({
+  id: '/pioneer',
+  path: '/pioneer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PioneersRoute = PioneersRouteImport.update({
+  id: '/pioneers',
+  path: '/pioneers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductRoute = ProductRouteImport.update({
+  id: '/product',
+  path: '/product',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequesterRoute = RequesterRouteImport.update({
+  id: '/requester',
+  path: '/requester',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/businesses': typeof BusinessesRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/pioneer': typeof PioneerRoute
+  '/pioneers': typeof PioneersRoute
+  '/privacy': typeof PrivacyRoute
+  '/product': typeof ProductRoute
+  '/requester': typeof RequesterRoute
+  '/sign-in': typeof SignInRoute
+  '/terms': typeof TermsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/businesses': typeof BusinessesRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/pioneer': typeof PioneerRoute
+  '/pioneers': typeof PioneersRoute
+  '/privacy': typeof PrivacyRoute
+  '/product': typeof ProductRoute
+  '/requester': typeof RequesterRoute
+  '/sign-in': typeof SignInRoute
+  '/terms': typeof TermsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/businesses': typeof BusinessesRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/pioneer': typeof PioneerRoute
+  '/pioneers': typeof PioneersRoute
+  '/privacy': typeof PrivacyRoute
+  '/product': typeof ProductRoute
+  '/requester': typeof RequesterRoute
+  '/sign-in': typeof SignInRoute
+  '/terms': typeof TermsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/businesses'
+    | '/how-it-works'
+    | '/pioneer'
+    | '/pioneers'
+    | '/privacy'
+    | '/product'
+    | '/requester'
+    | '/sign-in'
+    | '/terms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/businesses'
+    | '/how-it-works'
+    | '/pioneer'
+    | '/pioneers'
+    | '/privacy'
+    | '/product'
+    | '/requester'
+    | '/sign-in'
+    | '/terms'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/businesses'
+    | '/how-it-works'
+    | '/pioneer'
+    | '/pioneers'
+    | '/privacy'
+    | '/product'
+    | '/requester'
+    | '/sign-in'
+    | '/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  BusinessesRoute: typeof BusinessesRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  PioneerRoute: typeof PioneerRoute
+  PioneersRoute: typeof PioneersRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ProductRoute: typeof ProductRoute
+  RequesterRoute: typeof RequesterRoute
+  SignInRoute: typeof SignInRoute
+  TermsRoute: typeof TermsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/businesses': {
+      id: '/businesses'
+      path: '/businesses'
+      fullPath: '/businesses'
+      preLoaderRoute: typeof BusinessesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pioneer': {
+      id: '/pioneer'
+      path: '/pioneer'
+      fullPath: '/pioneer'
+      preLoaderRoute: typeof PioneerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pioneers': {
+      id: '/pioneers'
+      path: '/pioneers'
+      fullPath: '/pioneers'
+      preLoaderRoute: typeof PioneersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product': {
+      id: '/product'
+      path: '/product'
+      fullPath: '/product'
+      preLoaderRoute: typeof ProductRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/requester': {
+      id: '/requester'
+      path: '/requester'
+      fullPath: '/requester'
+      preLoaderRoute: typeof RequesterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  BusinessesRoute: BusinessesRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  PioneerRoute: PioneerRoute,
+  PioneersRoute: PioneersRoute,
+  PrivacyRoute: PrivacyRoute,
+  ProductRoute: ProductRoute,
+  RequesterRoute: RequesterRoute,
+  SignInRoute: SignInRoute,
+  TermsRoute: TermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

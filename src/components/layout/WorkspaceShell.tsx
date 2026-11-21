@@ -17,7 +17,7 @@ import {
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-const WORKSPACE_HOME: Record<Workspace, LinkProps["to"]> = {
+const WORKSPACE_HOME: Record<Workspace, NonNullable<LinkProps["to"]>> = {
   requester: "/requester",
   pioneer: "/pioneer",
   admin: "/admin",
@@ -48,7 +48,7 @@ function SidebarLink({ item, onNavigate }: { item: NavItem; onNavigate?: (() => 
   const Icon = item.icon;
   return (
     <Link
-      to={item.to as LinkProps["to"]}
+      to={item.to as NonNullable<LinkProps["to"]>}
       onClick={onNavigate}
       activeOptions={{ exact: item.exact ?? false }}
       className="group flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[status=active]:bg-sidebar-accent data-[status=active]:text-sidebar-accent-foreground"
@@ -161,7 +161,7 @@ export function WorkspaceShell({ workspace, children }: { workspace: Workspace; 
             return (
               <Link
                 key={item.key}
-                to={item.to as LinkProps["to"]}
+                to={item.to as NonNullable<LinkProps["to"]>}
                 activeOptions={{ exact: item.exact ?? false }}
                 className="flex flex-col items-center gap-1 py-2.5 text-[0.68rem] font-medium text-muted-foreground data-[status=active]:text-teal-strong"
               >
