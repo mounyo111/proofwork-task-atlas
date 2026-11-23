@@ -30,6 +30,7 @@ const en = {
     errorBody: "Something went wrong while loading. Please try again.",
     notFoundTitle: "Not found",
     notFoundBody: "We couldn't find what you were looking for.",
+    goHome: "Go home",
     emptyTitle: "Nothing here yet",
     pi: "Pi",
     perWorker: "per worker",

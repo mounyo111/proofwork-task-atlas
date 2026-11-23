@@ -31,4 +31,4 @@ use the editor.
 
 ## Project rules
 
-- i18n: the root route clones the i18next instance per request (language from the `proofwork_lang` cookie) and passes it via `<I18nextProvider>`; never rely on a bare `import "@/i18n"` (package.json sets `sideEffects: false`, so builds drop it) and never call `changeLanguage` on the shared base instance (server requests share it). Store the preference in the cookie, not localStorage, so server and browser render the same language.
+- i18n: the root route builds a per-request instance with `createRequestI18n(language)` from `@/i18n` (language from the `proofwork_lang` cookie) and passes it via `<I18nextProvider>`; never rely on a bare `import "@/i18n"` (package.json sets `sideEffects: false`, so builds drop it — `src/i18n/language.test.tsx` guards this) and never call `changeLanguage` on the shared base instance (server requests share it). Store the preference in the cookie, not localStorage, so server and browser render the same language. The root error screen stays English-only so it works even if i18n fails.

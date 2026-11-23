@@ -31,6 +31,7 @@ const sw: Messages = {
     errorBody: "Hitilafu imetokea wakati wa kupakia. Tafadhali jaribu tena.",
     notFoundTitle: "Haikupatikana",
     notFoundBody: "Hatukuweza kupata ulichokuwa unatafuta.",
+    goHome: "Rudi mwanzo",
     emptyTitle: "Hakuna kitu bado",
     pi: "Pi",
     perWorker: "kwa kila mfanyakazi",

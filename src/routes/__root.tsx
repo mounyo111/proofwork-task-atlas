@@ -11,27 +11,26 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { I18nextProvider } from "react-i18next";
-import i18n from "../i18n";
+import { I18nextProvider, useTranslation } from "react-i18next";
+import { createRequestI18n } from "../i18n";
 import { getInitialLanguage } from "../i18n/initial-language";
 import { languageDir } from "../i18n/languages";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
+  const { t } = useTranslation();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{t("common.notFoundTitle")}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t("common.notFoundBody")}</p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            {t("common.goHome")}
           </Link>
         </div>
       </div>
@@ -39,6 +38,7 @@ function NotFoundComponent() {
   );
 }
 
+// Deliberately English-only: this screen must still work if the language system itself fails.
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
@@ -133,7 +133,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient, language } = Route.useRouteContext();
   // One instance per request/session: never change the shared base instance's language on the server.
-  const [i18nInstance] = useState(() => i18n.cloneInstance({ lng: language, initAsync: false }));
+  const [i18nInstance] = useState(() => createRequestI18n(language));
 
   return (
     <I18nextProvider i18n={i18nInstance}>
