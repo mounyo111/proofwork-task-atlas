@@ -182,3 +182,45 @@ describe("language system", () => {
     expect(root).toMatch(/<I18nextProvider i18n=\{i18nInstance\}>/);
   });
 });
+
+describe("chosen language reaches every screen", () => {
+  it("every status, category, reason and type has wording in English and Kiswahili", async () => {
+    const D = await import("@/domain/types");
+    const en = (await import("@/i18n/locales/en")).default as Record<string, unknown>;
+    const sw = (await import("@/i18n/locales/sw")).default as Record<string, unknown>;
+    const groups: [readonly string[], string][] = [
+      [D.TASK_STATUSES, "taskStatus"],
+      [D.PAYMENT_STATUSES, "paymentStatus"],
+      [D.EVIDENCE_TYPES, "evidenceType"],
+      [D.LOCATION_VERIFICATION_POLICIES, "verificationPolicy"],
+      [D.TASK_CATEGORIES, "category"],
+      [D.INELIGIBILITY_REASONS, "eligibility.reason"],
+      [D.EXECUTION_MODES, "executionMode"],
+      [D.REQUESTER_TYPES, "requesterType"],
+    ];
+    const get = (o: unknown, key: string) =>
+      key.split(".").reduce<unknown>((a, p) => (a as Record<string, unknown> | undefined)?.[p], o);
+    const missing: string[] = [];
+    for (const [values, group] of groups) {
+      for (const [name, locale] of [["en", en], ["sw", sw]] as const) {
+        for (const v of values) if (typeof get(locale, `${group}.${v}`) !== "string") missing.push(`${name}:${group}.${v}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it("browser-tab titles follow the saved language", async () => {
+    const { pageMeta } = await import("@/i18n/page-meta");
+    expect(pageMeta("sw", "admin")[0]).toEqual({ title: "Msimamizi — ProofWork" });
+    expect(pageMeta("en", "admin")[0]).toEqual({ title: "Admin — ProofWork" });
+    expect(i18n.language).toBe("en"); // the shared instance is never switched
+  });
+
+  it("the last-resort error page uses the saved language", async () => {
+    const { renderErrorPage } = await import("@/lib/error-page");
+    const swPage = renderErrorPage(`${LANGUAGE_COOKIE}=sw`);
+    expect(swPage).toContain('<html lang="sw">');
+    expect(swPage).toContain("Ukurasa huu haukupakia");
+    expect(renderErrorPage(null)).toContain("This page didn't load");
+  });
+});

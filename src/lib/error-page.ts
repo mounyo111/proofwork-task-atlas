@@ -1,9 +1,23 @@
-export function renderErrorPage(): string {
+import en from "@/i18n/locales/en";
+import sw from "@/i18n/locales/sw";
+import { readLanguageCookie } from "@/i18n/languages";
+
+const escapeHtml = (v: string) =>
+  v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * Last-resort error page, in the visitor's saved language. Uses the plain text files only (no
+ * translation library), so it still renders if the app itself failed to start.
+ */
+export function renderErrorPage(cookieHeader?: string | null): string {
+  const lang = readLanguageCookie(cookieHeader);
+  const c = (lang === "sw" ? sw : en).common;
+  const title = escapeHtml(c.pageErrorTitle);
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
   <head>
     <meta charset="utf-8" />
-    <title>This page didn't load</title>
+    <title>${title}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
       body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
@@ -18,11 +32,11 @@ export function renderErrorPage(): string {
   </head>
   <body>
     <div class="card">
-      <h1>This page didn't load</h1>
-      <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+      <h1>${title}</h1>
+      <p>${escapeHtml(c.pageErrorBody)}</p>
       <div class="actions">
-        <button class="primary" onclick="location.reload()">Try again</button>
-        <a class="secondary" href="/">Go home</a>
+        <button class="primary" onclick="location.reload()">${escapeHtml(c.retry)}</button>
+        <a class="secondary" href="/">${escapeHtml(c.goHome)}</a>
       </div>
     </div>
   </body>

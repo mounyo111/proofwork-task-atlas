@@ -1,17 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
+import { pageMeta } from "@/i18n/page-meta";
 import { PublicLayout, PublicPageHero } from "@/components/layout/PublicLayout";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy — ProofWork" },
-      { name: "description", content: "ProofWork privacy policy placeholder." },
-      { property: "og:title", content: "Privacy — ProofWork" },
-      { property: "og:description", content: "ProofWork privacy policy placeholder." },
-    ],
-  }),
+  head: ({ match }) => ({ meta: pageMeta(match.context.language, "privacy") }),
   component: Page,
 });
 

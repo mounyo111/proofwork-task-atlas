@@ -31,6 +31,8 @@ const en = {
     notFoundTitle: "Not found",
     notFoundBody: "We couldn't find what you were looking for.",
     goHome: "Go home",
+    pageErrorTitle: "This page didn't load",
+    pageErrorBody: "Something went wrong on our end. You can try refreshing or head back home.",
     emptyTitle: "Nothing here yet",
     pi: "Pi",
     perWorker: "per worker",
@@ -535,6 +537,52 @@ const en = {
     payments: "Match Pi transactions to completed and verified tasks.",
     audit: "Immutable log of sensitive actions across the platform.",
     platformSettings: "Categories, languages, regions and policy configuration.",
+  },
+  meta: {
+    root: {
+      title: "ProofWork — Human Execution Network",
+      description: "AI can think. Humans can act. ProofWork connects the two.",
+    },
+    product: {
+      title: "Product — ProofWork",
+      description: "The seven pillars of the ProofWork human execution platform.",
+    },
+    how: {
+      title: "How it works — ProofWork",
+      description: "From request to verified result: create, structure, match, execute, verify.",
+    },
+    businesses: {
+      title: "For businesses — ProofWork",
+      description: "Verified real-world work for businesses, organisations and AI agents.",
+    },
+    pioneers: {
+      title: "For Pioneers — ProofWork",
+      description: "Discover eligible tasks near you, in your language.",
+    },
+    privacy: {
+      title: "Privacy — ProofWork",
+      description: "ProofWork privacy policy placeholder.",
+    },
+    terms: {
+      title: "Terms — ProofWork",
+      description: "ProofWork terms of service placeholder.",
+    },
+    signIn: {
+      title: "Sign in — ProofWork",
+      description: "Sign in to ProofWork with Pi Network (coming in a later stage).",
+    },
+    requester: {
+      title: "Requester — ProofWork",
+      description: "ProofWork Requester workspace (foundation preview).",
+    },
+    pioneer: {
+      title: "Pioneer — ProofWork",
+      description: "ProofWork Pioneer workspace (foundation preview).",
+    },
+    admin: {
+      title: "Admin — ProofWork",
+      description: "ProofWork Admin workspace (foundation preview).",
+    },
   },
 } as const;
 

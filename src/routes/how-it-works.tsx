@@ -1,17 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
+import { pageMeta } from "@/i18n/page-meta";
 import { PublicLayout, PublicPageHero } from "@/components/layout/PublicLayout";
 
 export const Route = createFileRoute("/how-it-works")({
-  head: () => ({
-    meta: [
-      { title: "How it works — ProofWork" },
-      { name: "description", content: "From request to verified result: create, structure, match, execute, verify." },
-      { property: "og:title", content: "How it works — ProofWork" },
-      { property: "og:description", content: "From request to verified result: create, structure, match, execute, verify." },
-    ],
-  }),
+  head: ({ match }) => ({ meta: pageMeta(match.context.language, "how") }),
   component: Page,
 });
 

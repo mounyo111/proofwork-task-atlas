@@ -14,7 +14,10 @@ import appCss from "../styles.css?url";
 import { I18nextProvider, useTranslation } from "react-i18next";
 import { createRequestI18n } from "../i18n";
 import { getInitialLanguage } from "../i18n/initial-language";
-import { languageDir } from "../i18n/languages";
+import { DEFAULT_LANGUAGE, languageDir } from "../i18n/languages";
+import en from "../i18n/locales/en";
+import sw from "../i18n/locales/sw";
+import { pageMeta } from "../i18n/page-meta";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -38,10 +41,19 @@ function NotFoundComponent() {
   );
 }
 
-// Deliberately English-only: this screen must still work if the language system itself fails.
+/** Reads the saved language without the translation system, so this screen works even if that fails. */
+function safeLanguage() {
+  try {
+    return getInitialLanguage();
+  } catch {
+    return DEFAULT_LANGUAGE;
+  }
+}
+
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const text = (safeLanguage() === "sw" ? sw : en).common;
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -50,11 +62,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          {text.pageErrorTitle}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">{text.pageErrorBody}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -63,13 +73,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            {text.retry}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            {text.goHome}
           </a>
         </div>
       </div>
@@ -79,18 +89,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   beforeLoad: () => ({ language: getInitialLanguage() }),
-  head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
+  head: ({ match }) => ({
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ProofWork — Human Execution Network" },
-      { name: "description", content: "AI can think. Humans can act. ProofWork connects the two." },
+      ...pageMeta(match.context.language, "root"),
       { name: "author", content: "ProofWork" },
-      { property: "og:title", content: "ProofWork — Human Execution Network" },
-      { property: "og:description", content: "AI can think. Humans can act. ProofWork connects the two." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },

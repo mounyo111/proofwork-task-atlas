@@ -1,3 +1,4 @@
+import { useRouter } from "@tanstack/react-router";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -11,6 +12,7 @@ import { DEFAULT_LANGUAGE, LANGUAGE_COOKIE, isAvailableLanguage, languageDir } f
  */
 export function usePreferredLanguage() {
   const { i18n } = useTranslation();
+  const router = useRouter({ warn: false });
   const setLanguage = useCallback(
     (code: LanguageCode) => {
       if (!isAvailableLanguage(code)) return;
@@ -18,8 +20,10 @@ export function usePreferredLanguage() {
       document.documentElement.lang = code;
       document.documentElement.dir = languageDir(code);
       void i18n.changeLanguage(code);
+      // Re-read the cookie in the root route so page titles and the page's language tag follow.
+      void router?.invalidate();
     },
-    [i18n],
+    [i18n, router],
   );
   return { language: (i18n.language || DEFAULT_LANGUAGE) as LanguageCode, setLanguage };
 }

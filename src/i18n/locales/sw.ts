@@ -32,6 +32,8 @@ const sw: Messages = {
     notFoundTitle: "Haikupatikana",
     notFoundBody: "Hatukuweza kupata ulichokuwa unatafuta.",
     goHome: "Rudi mwanzo",
+    pageErrorTitle: "Ukurasa huu haukupakia",
+    pageErrorBody: "Hitilafu imetokea upande wetu. Jaribu kupakia upya au urudi mwanzo.",
     emptyTitle: "Hakuna kitu bado",
     pi: "Pi",
     perWorker: "kwa kila mfanyakazi",
@@ -533,6 +535,52 @@ const sw: Messages = {
     payments: "Linganisha miamala ya Pi na kazi zilizokamilika na kuthibitishwa.",
     audit: "Kumbukumbu isiyobadilika ya hatua nyeti kwenye jukwaa.",
     platformSettings: "Makundi, lugha, mikoa na usanidi wa sera.",
+  },
+  meta: {
+    root: {
+      title: "ProofWork — Mtandao wa Utekelezaji wa Binadamu",
+      description: "AI inaweza kufikiri. Binadamu wanaweza kutenda. ProofWork inawaunganisha.",
+    },
+    product: {
+      title: "Bidhaa — ProofWork",
+      description: "Nguzo saba za jukwaa la utekelezaji wa binadamu la ProofWork.",
+    },
+    how: {
+      title: "Jinsi inavyofanya kazi — ProofWork",
+      description: "Kutoka ombi hadi matokeo yaliyothibitishwa: unda, panga, linganisha, tekeleza, thibitisha.",
+    },
+    businesses: {
+      title: "Kwa biashara — ProofWork",
+      description: "Kazi halisi iliyothibitishwa kwa biashara, mashirika na mawakala wa AI.",
+    },
+    pioneers: {
+      title: "Kwa Pioneers — ProofWork",
+      description: "Gundua kazi unazostahiki karibu nawe, kwa lugha yako.",
+    },
+    privacy: {
+      title: "Faragha — ProofWork",
+      description: "Sera ya faragha ya ProofWork (rasimu).",
+    },
+    terms: {
+      title: "Masharti — ProofWork",
+      description: "Masharti ya huduma ya ProofWork (rasimu).",
+    },
+    signIn: {
+      title: "Ingia — ProofWork",
+      description: "Ingia kwenye ProofWork kwa Pi Network (inakuja katika hatua ijayo).",
+    },
+    requester: {
+      title: "Mwombaji — ProofWork",
+      description: "Eneo la kazi la Mwombaji wa ProofWork (onyesho la msingi).",
+    },
+    pioneer: {
+      title: "Pioneer — ProofWork",
+      description: "Eneo la kazi la Pioneer wa ProofWork (onyesho la msingi).",
+    },
+    admin: {
+      title: "Msimamizi — ProofWork",
+      description: "Eneo la kazi la Msimamizi wa ProofWork (onyesho la msingi).",
+    },
   },
 };
 
