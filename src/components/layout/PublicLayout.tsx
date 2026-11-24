@@ -13,6 +13,7 @@ const PUBLIC_LINKS = [
   { to: "/how-it-works", key: "howItWorks" },
   { to: "/businesses", key: "businesses" },
   { to: "/pioneers", key: "pioneers" },
+  { to: "/ai-agents", key: "aiAgents" },
 ] as const;
 
 export function PublicHeader() {
@@ -24,7 +25,7 @@ export function PublicHeader() {
         <Link to="/" aria-label="ProofWork">
           <Logo tone="light" />
         </Link>
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {PUBLIC_LINKS.map((l) => (
             <Link
               key={l.to}
@@ -41,11 +42,11 @@ export function PublicHeader() {
             <Link to="/sign-in">{t("nav.signIn")}</Link>
           </Button>
           <Button asChild variant="accent" size="sm" className="hidden sm:inline-flex">
-            <Link to="/requester">{t("nav.openApp")}</Link>
+            <Link to="/requester">{t("nav.getStarted")}</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="on-navy" size="icon" className="border-0 md:hidden" aria-label={t("common.menu")}>
+              <Button variant="on-navy" size="icon" className="border-0 lg:hidden" aria-label={t("common.menu")}>
                 <Menu aria-hidden />
               </Button>
             </SheetTrigger>
@@ -65,7 +66,7 @@ export function PublicHeader() {
                   {t("nav.signIn")}
                 </Link>
                 <Button asChild variant="default" className="mt-2">
-                  <Link to="/requester" onClick={() => setOpen(false)}>{t("nav.openApp")}</Link>
+                  <Link to="/requester" onClick={() => setOpen(false)}>{t("nav.getStarted")}</Link>
                 </Button>
               </nav>
             </SheetContent>
@@ -76,27 +77,51 @@ export function PublicHeader() {
   );
 }
 
+function Soon({ label, status }: { label: string; status: string }) {
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2">
+      {label}
+      <span className="rounded border border-navy-border px-1.5 py-0.5 font-mono text-[10px] uppercase">{status}</span>
+    </span>
+  );
+}
+
 export function PublicFooter() {
   const { t } = useTranslation();
+  const link = "hover:text-navy-foreground";
   return (
     <footer className="border-t border-navy-border bg-navy text-navy-muted">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Logo tone="light" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">{t("brand.principle")}</p>
         </div>
-        <ul className="space-y-2 text-sm">
-          {PUBLIC_LINKS.map((l) => (
-            <li key={l.to}>
-              <Link to={l.to} className="hover:text-navy-foreground">{t(`nav.${l.key}`)}</Link>
-            </li>
-          ))}
-        </ul>
-        <ul className="space-y-2 text-sm">
-          <li><Link to="/sign-in" className="hover:text-navy-foreground">{t("nav.signIn")}</Link></li>
-          <li><Link to="/privacy" className="hover:text-navy-foreground">{t("nav.privacy")}</Link></li>
-          <li><Link to="/terms" className="hover:text-navy-foreground">{t("nav.terms")}</Link></li>
-        </ul>
+        <div>
+          <h2 className="eyebrow text-navy-foreground">{t("footer.platform")}</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li><Link to="/product" className={link}>{t("nav.product")}</Link></li>
+            <li><Link to="/how-it-works" className={link}>{t("nav.howItWorks")}</Link></li>
+            <li><Link to="/ai-agents" className={link}>{t("nav.developers")}</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="eyebrow text-navy-foreground">{t("footer.network")}</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li><Link to="/businesses" className={link}>{t("nav.businesses")}</Link></li>
+            <li><Link to="/pioneers" className={link}>{t("nav.pioneers")}</Link></li>
+            <li><Link to="/ai-agents" className={link}>{t("nav.aiAgents")}</Link></li>
+            <li><Link to="/sign-in" className={link}>{t("nav.signIn")}</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="eyebrow text-navy-foreground">{t("footer.company")}</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li><Soon label={t("nav.about")} status={t("footer.soon")} /></li>
+            <li><Soon label={t("nav.contact")} status={t("footer.soon")} /></li>
+            <li><Link to="/privacy" className={link}><Soon label={t("nav.privacy")} status={t("footer.draft")} /></Link></li>
+            <li><Link to="/terms" className={link}><Soon label={t("nav.terms")} status={t("footer.draft")} /></Link></li>
+          </ul>
+        </div>
       </div>
       <div className="border-t border-navy-border">
         <p className="mx-auto max-w-6xl px-4 py-4 font-mono text-xs sm:px-6">{t("footer.rights", { year: 2026 })}</p>

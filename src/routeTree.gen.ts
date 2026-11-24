@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AiAgentsRouteImport } from './routes/ai-agents'
 import { Route as BusinessesRouteImport } from './routes/businesses'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PioneerRouteImport } from './routes/pioneer'
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiAgentsRoute = AiAgentsRouteImport.update({
+  id: '/ai-agents',
+  path: '/ai-agents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessesRoute = BusinessesRouteImport.update({
@@ -80,6 +86,7 @@ const TermsRoute = TermsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/ai-agents': typeof AiAgentsRoute
   '/businesses': typeof BusinessesRoute
   '/how-it-works': typeof HowItWorksRoute
   '/pioneer': typeof PioneerRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/ai-agents': typeof AiAgentsRoute
   '/businesses': typeof BusinessesRoute
   '/how-it-works': typeof HowItWorksRoute
   '/pioneer': typeof PioneerRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/ai-agents': typeof AiAgentsRoute
   '/businesses': typeof BusinessesRoute
   '/how-it-works': typeof HowItWorksRoute
   '/pioneer': typeof PioneerRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/ai-agents'
     | '/businesses'
     | '/how-it-works'
     | '/pioneer'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/ai-agents'
     | '/businesses'
     | '/how-it-works'
     | '/pioneer'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/ai-agents'
     | '/businesses'
     | '/how-it-works'
     | '/pioneer'
@@ -162,6 +174,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  AiAgentsRoute: typeof AiAgentsRoute
   BusinessesRoute: typeof BusinessesRoute
   HowItWorksRoute: typeof HowItWorksRoute
   PioneerRoute: typeof PioneerRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-agents': {
+      id: '/ai-agents'
+      path: '/ai-agents'
+      fullPath: '/ai-agents'
+      preLoaderRoute: typeof AiAgentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/businesses': {
@@ -258,6 +278,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  AiAgentsRoute: AiAgentsRoute,
   BusinessesRoute: BusinessesRoute,
   HowItWorksRoute: HowItWorksRoute,
   PioneerRoute: PioneerRoute,
