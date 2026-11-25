@@ -2,6 +2,7 @@
  * Kiswahili strings. Draft translations — should be reviewed by a native speaker before launch.
  */
 import type { Messages } from "../types";
+import pagesSw from "./pages/sw";
 
 const sw: Messages = {
   brand: {
@@ -636,6 +637,7 @@ const sw: Messages = {
     audit: "Kumbukumbu isiyobadilika ya hatua nyeti kwenye jukwaa.",
     platformSettings: "Makundi, lugha, mikoa na usanidi wa sera.",
   },
+  pages: pagesSw,
   meta: {
     home: {
       title: "ProofWork — AI inaweza kufikiri. Binadamu wanaweza kutenda.",

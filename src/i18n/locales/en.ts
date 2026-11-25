@@ -2,6 +2,8 @@
  * English source strings. Every other locale must provide the same keys
  * (enforced by the Messages type in src/i18n/types.ts).
  */
+import pagesEn from "./pages/en";
+
 const en = {
   brand: {
     name: "ProofWork",
@@ -638,6 +640,7 @@ const en = {
     audit: "Immutable log of sensitive actions across the platform.",
     platformSettings: "Categories, languages, regions and policy configuration.",
   },
+  pages: pagesEn,
   meta: {
     home: {
       title: "ProofWork — AI can think. Humans can act.",
