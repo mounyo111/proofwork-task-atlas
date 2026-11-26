@@ -1,19 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useTranslation } from "react-i18next";
-
-import { pageMeta } from "@/i18n/page-meta";
-import { PublicLayout, PublicPageHero } from "@/components/layout/PublicLayout";
+import { ProductPage } from "@/components/public/PublicPages";
+import { publicPageHead } from "@/components/public/page-head";
 
 export const Route = createFileRoute("/product")({
-  head: ({ match }) => ({ meta: pageMeta(match.context.language, "product") }),
-  component: Page,
+  head: ({ match }) => publicPageHead(match.context.language, "product"),
+  component: ProductPage,
 });
-
-function Page() {
-  const { t } = useTranslation();
-  return (
-    <PublicLayout>
-      <PublicPageHero title={t("product.title")} body={t("product.body")} />
-    </PublicLayout>
-  );
-}

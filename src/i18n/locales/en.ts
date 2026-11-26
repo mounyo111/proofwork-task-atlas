@@ -656,7 +656,7 @@ const en = {
     },
     product: {
       title: "Product — ProofWork",
-      description: "The seven pillars of the ProofWork human execution platform.",
+      description: "Four interconnected systems for structured tasks, human execution, evidence checks and accountable results.",
     },
     how: {
       title: "How it works — ProofWork",

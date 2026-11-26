@@ -10,3 +10,11 @@
 - [ ] Reusable task cards, status badges, data table, sample-data notices
 - [ ] Database migration plan (docs, not applied), architecture + setup docs, .env.example
 - Later (needs approval): Lovable Cloud database + sign-in, Pi SDK, AI capabilities, payments
+
+## Phase 2 — public website completion
+- [ ] Complete Product, How it works, Businesses and Pioneers at their existing URLs.
+- [ ] Add English/Kiswahili content and truthful readiness labels.
+- [ ] Add page-specific metadata, share images and canonical addresses.
+- [ ] Verify five widths, languages, menu, footer and automated tests.
+- [ ] Record architecture and delivery report; save changes.
+- [ ] Early-access contact link — waiting on the user's email; use non-submitting Coming soon buttons meanwhile.

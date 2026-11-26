@@ -653,7 +653,7 @@ const sw: Messages = {
     },
     product: {
       title: "Bidhaa — ProofWork",
-      description: "Nguzo saba za jukwaa la utekelezaji wa binadamu la ProofWork.",
+      description: "Mifumo minne inayounganisha kazi zilizopangwa, utekelezaji wa binadamu, ukaguzi wa ushahidi na matokeo yenye uwajibikaji.",
     },
     how: {
       title: "Jinsi inavyofanya kazi — ProofWork",
