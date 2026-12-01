@@ -3,7 +3,7 @@ import { earlyAccessHref } from "./contact";
 
 describe("early-access contact destination", () => {
   it("addresses enquiries to the owner's supplied email", () => {
-    expect(earlyAccessHref("Business enquiry")).toBe("mailto:mnyongesa58@gmail.com?subject=Business%20enquiry");
+    expect(earlyAccessHref("Business enquiry")).toBe("mailto:proofwork300@gmail.com?subject=Business%20enquiry");
   });
   it("encodes a subject without allowing additional email parameters", () => {
     const href = earlyAccessHref("Pioneer & cc=other@example.com");
