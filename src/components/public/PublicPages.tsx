@@ -3,7 +3,7 @@ import { Bot, Camera, ClipboardCheck, FileCheck2, FileText, Fingerprint, Globe2,
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { PublicLayout } from "@/components/layout/PublicLayout";
-import { Band, Checklist, ComingSoonButton, Feature, Flow, Note, PageHero, ParticipantLinks } from "./PublicSections";
+import { Band, Checklist, EarlyAccessButton, Feature, Flow, Note, PageHero, ParticipantLinks } from "./PublicSections";
 import { businessCases, innovations, productSystems, stages } from "./page-data";
 
 export function ProductPage() {
@@ -47,7 +47,7 @@ export function BusinessesPage() {
   const { t } = useTranslation();
   const icons = [Store, Search, Truck, PackageCheck, Globe2, MapPin];
   return <PublicLayout>
-    <PageHero page="businesses" primary={<ComingSoonButton page="businesses" dark />}><p className="mt-5 max-w-xl text-sm">{t("pages.businesses.earlyNote")}</p></PageHero>
+    <PageHero page="businesses" primary={<EarlyAccessButton page="businesses" dark />}><p className="mt-5 max-w-xl text-sm">{t("pages.businesses.earlyNote")}</p></PageHero>
     <Band title={t("pages.businesses.problemTitle")}><p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{t("pages.businesses.problemBody")}</p></Band>
     <Band tone="surface" title={t("pages.businesses.useCasesTitle")}><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{businessCases.map((key, i) => <Feature key={key} icon={icons[i] ?? Store} title={t(`pages.businesses.useCases.${key}.title`)} body={t(`pages.businesses.useCases.${key}.body`)} />)}</div></Band>
     <Band title={t("pages.businesses.flowTitle")}><Flow items={(["request", "requirements", "execution", "verification", "report"] as const).map(k => t(`pages.businesses.flow.${k}`))} /></Band>
@@ -60,7 +60,7 @@ export function BusinessesPage() {
         <div><h3 className="text-lg font-semibold">{t("pages.businesses.example.evidenceTitle")}</h3><ul className="mt-4 space-y-4">{(["ev1", "ev2", "ev3", "ev4"] as const).map(k => <li key={k} className="flex gap-3 text-sm"><Camera className="mt-0.5 size-4 shrink-0 text-teal-strong" aria-hidden />{t(`pages.businesses.example.${k}`)}</li>)}</ul></div>
       </div>
     </Band>
-    <Band tone="navy" title={t("pages.businesses.earlyTitle")}><p className="mb-6 max-w-2xl leading-relaxed text-navy-muted">{t("pages.businesses.earlyBody")}</p><ComingSoonButton page="businesses" dark /><p className="mt-4 text-sm text-navy-muted">{t("pages.businesses.earlyNote")}</p></Band>
+    <Band tone="navy" title={t("pages.businesses.earlyTitle")}><p className="mb-6 max-w-2xl leading-relaxed text-navy-muted">{t("pages.businesses.earlyBody")}</p><EarlyAccessButton page="businesses" dark /><p className="mt-4 text-sm text-navy-muted">{t("pages.businesses.earlyNote")}</p></Band>
     <Band title={t("pages.businesses.finalTitle")}><Button asChild variant="outline"><Link to="/how-it-works">{t("pages.businesses.ctaSecondary")}</Link></Button></Band>
   </PublicLayout>;
 }
@@ -68,13 +68,13 @@ export function BusinessesPage() {
 export function PioneersPage() {
   const { t } = useTranslation();
   return <PublicLayout>
-    <PageHero page="pioneers" primary={<ComingSoonButton page="pioneers" dark />}><p className="mt-5 text-sm">{t("pages.pioneers.finalNote")}</p></PageHero>
+    <PageHero page="pioneers" primary={<EarlyAccessButton page="pioneers" dark />}><p className="mt-5 text-sm">{t("pages.pioneers.finalNote")}</p></PageHero>
     <Band title={t("pages.pioneers.whoTitle")}><p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{t("pages.pioneers.whoBody")}</p></Band>
     <Band tone="surface" title={t("pages.pioneers.workTitle")}><Checklist items={(["business", "inspection", "photo", "delivery", "research", "field", "local"] as const).map(k => t(`pages.pioneers.work.${k}`))} /></Band>
     <Band title={t("pages.pioneers.flowTitle")}><Flow items={(["discover", "review", "accept", "execute", "submit", "verify", "record"] as const).map(k => t(`pages.pioneers.flow.${k}`))} /><p className="mt-6 text-sm text-muted-foreground">{t("pages.how.notice")}</p></Band>
     <Band tone="surface" title={t("pages.pioneers.goodTitle")}><Checklist items={(["reliability", "honesty", "detail", "timely", "evidence", "communication"] as const).map(k => t(`pages.pioneers.good.${k}`))} /></Band>
     <Band title={t("pages.pioneers.trustTitle")}><Checklist items={(["history", "evidence", "deadlines", "review", "disputes", "records"] as const).map(k => t(`pages.pioneers.trust.${k}`))} /><p className="mt-8 max-w-3xl leading-relaxed text-muted-foreground">{t("pages.how.trustBody")}</p></Band>
     <Band tone="navy" title={t("pages.pioneers.piTitle")}><p className="max-w-2xl text-lg leading-relaxed text-navy-muted">{t("pages.pioneers.piBody")}</p><div className="mt-8 max-w-3xl"><Note dark><h3 className="font-semibold">{t("pages.pioneers.piStatus")}</h3><ul className="mt-3 list-disc space-y-2 ps-5">{(["registration", "auth", "payments", "payouts"] as const).map(k => <li key={k}>{t(`pages.pioneers.piFacts.${k}`)}</li>)}</ul></Note></div></Band>
-    <Band title={t("pages.pioneers.finalTitle")}><ComingSoonButton page="pioneers" /><p className="mt-4 text-sm text-muted-foreground">{t("pages.pioneers.finalNote")}</p></Band>
+    <Band title={t("pages.pioneers.finalTitle")}><EarlyAccessButton page="pioneers" /><p className="mt-4 text-sm text-muted-foreground">{t("pages.pioneers.finalNote")}</p></Band>
   </PublicLayout>;
 }

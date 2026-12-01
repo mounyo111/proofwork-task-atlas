@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, Check, Info, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Info, Mail, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { publicPages, type PublicPage } from "./page-data";
+import { earlyAccessHref } from "./contact";
 
 export const contentWidth = "mx-auto max-w-6xl px-4 sm:px-6";
 export function PageHero({ page, primary, children }: { page: PublicPage; primary?: ReactNode; children?: ReactNode }) {
@@ -54,7 +55,7 @@ export function ParticipantLinks() {
     { key: "businesses", to: "/businesses" }, { key: "pioneers", to: "/pioneers" }, { key: "agents", to: "/ai-agents" },
   ] as const).map(({ key, to }) => <Link key={key} to={to} className="group rounded-lg border bg-card p-5 text-card-foreground transition-colors hover:border-teal-strong"><h3 className="flex items-center justify-between gap-2 font-semibold">{t(`pages.how.participants.${key}.title`)}<ArrowRight className="size-4 text-teal-strong" aria-hidden /></h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`pages.how.participants.${key}.body`)}</p></Link>)}</div>;
 }
-export function ComingSoonButton({ page, dark }: { page: "businesses" | "pioneers"; dark?: boolean }) {
+export function EarlyAccessButton({ page, dark }: { page: "businesses" | "pioneers"; dark?: boolean }) {
   const { t } = useTranslation();
-  return <Button disabled variant={dark ? "accent" : "default"} size="lg" className="h-auto min-h-10 max-w-full whitespace-normal py-3 text-start opacity-80 disabled:opacity-80">{t(`pages.${page}.ctaPrimary`)} · {t("pages.common.comingSoon")}</Button>;
+  return <Button asChild variant={dark ? "accent" : "default"} size="lg" className="h-auto min-h-10 max-w-full whitespace-normal py-3 text-start"><a href={earlyAccessHref(t(`pages.${page}.emailSubject`))}><Mail aria-hidden />{t(`pages.${page}.ctaPrimary`)}</a></Button>;
 }

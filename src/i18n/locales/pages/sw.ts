@@ -110,6 +110,7 @@ const pagesSw: Widen<typeof pagesEn> = {
     title: "Macho na Mikono Yako Uwanjani. Popote.",
     body: "Kamilisha kazi za ulimwengu halisi kupitia watekelezaji wa binadamu, kwa ushahidi uliopangwa na uthibitishaji ulioundwa kufanya matokeo yaaminike zaidi.",
     ctaPrimary: "Omba ufikiaji wa mapema",
+    emailSubject: "Swali kuhusu ufikiaji wa mapema wa biashara kwenye ProofWork",
     ctaSecondary: "Jinsi inavyofanya kazi",
     problemTitle: "Changamoto ya kazi za uwanjani",
     problemBody: "Kuthibitisha kwamba msambazaji yupo, rafu ina bidhaa au mzigo umefika kwa kawaida kunahitaji kutuma wafanyakazi, kuajiri mawakala wa eneo au kuamini simu. Katika maeneo mengi hilo huwa polepole, ghali na vigumu kukagua.",
@@ -159,7 +160,7 @@ const pagesSw: Widen<typeof pagesEn> = {
     },
     earlyTitle: "Ufikiaji wa mapema kwa biashara",
     earlyBody: "ProofWork bado haipokei oda halisi. Tunaandaa mpango wa ufikiaji wa mapema kwa biashara zinazotaka kuchangia toleo la kwanza.",
-    earlyNote: "Usajili bado haujafunguliwa, kwa hivyo kitufe hiki hakitumi chochote.",
+    earlyNote: "Tutumie barua pepe kuulizia ufikiaji wa mapema. Usajili bado haujafunguliwa.",
     finalTitle: "Leta shughuli zako za uwanjani kwenye ProofWork.",
   },
   pioneers: {
@@ -167,6 +168,7 @@ const pagesSw: Widen<typeof pagesEn> = {
     title: "Geuza Uwezo Wako Kuwa Fursa Halisi.",
     body: "Jiunge na mtandao unaokua wa watu wanaosaidia biashara na mawakala wa AI kukamilisha kazi za ulimwengu halisi.",
     ctaPrimary: "Jiunge na mtandao wa ProofWork",
+    emailSubject: "Swali kuhusu ushiriki wa Pioneer kwenye ProofWork",
     ctaSecondary: "Elewa jinsi inavyofanya kazi",
     whoTitle: "Pioneers ni akina nani?",
     whoBody: "Pioneers ni watu walio kwenye mtandao wa utekelezaji wa binadamu wa ProofWork. Wanachagua maeneo na aina za kazi zinazowafaa, wanakubali kazi wanazostahiki na kuwasilisha ushahidi unaohitajika kwa kila kazi.",
@@ -218,7 +220,7 @@ const pagesSw: Widen<typeof pagesEn> = {
       payouts: "Malipo kwa Pioneers hayafanyi kazi, na hakuna mapato yanayoahidiwa.",
     },
     finalTitle: "Kuwa sehemu ya mtandao wa utekelezaji wa binadamu.",
-    finalNote: "Usajili bado haujafunguliwa.",
+    finalNote: "Tutumie barua pepe kuonyesha nia ya kuwa Pioneer. Usajili bado haujafunguliwa.",
   },
 };
 

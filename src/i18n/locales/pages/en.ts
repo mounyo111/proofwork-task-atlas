@@ -106,6 +106,7 @@ const pagesEn = {
     title: "Your Eyes and Hands on the Ground. Anywhere.",
     body: "Get real-world tasks completed by human executors, with structured evidence and verification designed to make outcomes more reliable.",
     ctaPrimary: "Request early access",
+    emailSubject: "ProofWork business early-access enquiry",
     ctaSecondary: "Explore how it works",
     problemTitle: "The problem with work on the ground",
     problemBody: "Confirming that a supplier exists, a shelf is stocked or a delivery arrived usually means sending staff, hiring local agents or trusting a phone call. Across many locations that becomes slow, expensive and hard to audit.",
@@ -155,7 +156,7 @@ const pagesEn = {
     },
     earlyTitle: "Early access for businesses",
     earlyBody: "ProofWork is not taking live orders yet. We are preparing an early-access programme for businesses that want to shape the first release.",
-    earlyNote: "Sign-up is not open yet, so this button does not send anything.",
+    earlyNote: "Email us to enquire about early access. Registration is not open yet.",
     finalTitle: "Bring your real-world operations to ProofWork.",
   },
   pioneers: {
@@ -163,6 +164,7 @@ const pagesEn = {
     title: "Turn Your Abilities Into Real-World Opportunities.",
     body: "Join a growing network of people who help businesses and AI agents get real-world work done.",
     ctaPrimary: "Join the ProofWork network",
+    emailSubject: "ProofWork Pioneer participation enquiry",
     ctaSecondary: "Understand how it works",
     whoTitle: "Who are Pioneers?",
     whoBody: "Pioneers are the people on the ProofWork human execution network. They choose the areas and kinds of work that suit them, accept tasks they are eligible for and submit the evidence each task asks for.",
@@ -214,7 +216,7 @@ const pagesEn = {
       payouts: "Pioneer payouts are not operating, and no earnings are promised.",
     },
     finalTitle: "Become part of the human execution network.",
-    finalNote: "Registration is not open yet.",
+    finalNote: "Email us to express interest in becoming a Pioneer. Registration is not open yet.",
   },
 } as const;
 

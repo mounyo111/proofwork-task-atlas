@@ -17,4 +17,4 @@
 - [x] Add page-specific metadata, share images and canonical paths; absolute production canonicals await a published address.
 - [x] Verify five widths, languages, menu, footer and automated tests (42 passing).
 - [x] Record architecture and delivery report; save changes.
-- Optional follow-up: replace non-submitting Coming soon buttons with a real early-access contact link when the user supplies an email.
+- [x] Connect business and Pioneer enquiry buttons to the owner’s supplied email; retain registration-not-open disclosures.
