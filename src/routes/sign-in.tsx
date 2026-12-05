@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { pageMeta } from "@/i18n/page-meta";
+import { informationPageHead } from "@/components/public/page-head";
 import { PublicLayout, PublicPageHero } from "@/components/layout/PublicLayout";
 
 export const Route = createFileRoute("/sign-in")({
-  head: ({ match }) => ({ meta: pageMeta(match.context.language, "signIn") }),
+  head: ({ match }) => informationPageHead(match.context.language, "signIn", "/sign-in", true),
   component: Page,
 });
 

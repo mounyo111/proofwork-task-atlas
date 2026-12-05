@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { Agents, FinalCta, Geo, Hero, HowSteps, Network, Problem, Trust } from "@/components/landing/Landing";
-import { pageMeta } from "@/i18n/page-meta";
+import { informationPageHead } from "@/components/public/page-head";
 
 export const Route = createFileRoute("/")({
-  head: ({ match }) => ({ meta: pageMeta(match.context.language, "home") }),
+  head: ({ match }) => informationPageHead(match.context.language, "home", "/", false),
   component: Index,
 });
 

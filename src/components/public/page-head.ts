@@ -1,6 +1,19 @@
 import type { LanguageCode } from "@/domain/types";
 import { pageMeta } from "@/i18n/page-meta";
 import { publicPages, type PublicPage } from "./page-data";
+import type { PageMetaKey } from "@/i18n/page-meta";
+
+export function informationPageHead(language: LanguageCode | undefined, page: PageMetaKey, path: string, preview = false) {
+  return {
+    meta: [
+      ...pageMeta(language, page),
+      { property: "og:url", content: path },
+      { property: "og:locale", content: language === "sw" ? "sw_KE" : "en_US" },
+      { name: "robots", content: preview ? "noindex,follow" : "index,follow" },
+    ],
+    links: [{ rel: "canonical", href: path }],
+  };
+}
 
 export function publicPageHead(language: LanguageCode | undefined, page: PublicPage) {
   const details = publicPages[page];

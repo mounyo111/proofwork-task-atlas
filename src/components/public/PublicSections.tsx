@@ -57,5 +57,5 @@ export function ParticipantLinks() {
 }
 export function EarlyAccessButton({ page, dark }: { page: "businesses" | "pioneers"; dark?: boolean }) {
   const { t } = useTranslation();
-  return <Button asChild variant={dark ? "accent" : "default"} size="lg" className="h-auto min-h-10 max-w-full whitespace-normal py-3 text-start"><a href={earlyAccessHref(t(`pages.${page}.emailSubject`))}><Mail aria-hidden />{t(`pages.${page}.ctaPrimary`)}</a></Button>;
+  return <Button asChild variant={dark ? "accent" : "default"} size="lg" className="h-auto min-h-11 max-w-full whitespace-normal py-3 text-start"><a href={earlyAccessHref(t(`pages.${page}.emailSubject`), t(`pages.${page}.emailBody`))}><Mail aria-hidden />{t(`pages.${page}.ctaPrimary`)}</a></Button>;
 }

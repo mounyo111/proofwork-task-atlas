@@ -68,7 +68,7 @@ const sw: Messages = {
     signIn: "Ingia",
     openApp: "Fungua programu",
     aiAgents: "Kwa mawakala wa AI",
-    getStarted: "Anza sasa",
+    getStarted: "Chunguza onyesho",
     about: "Kuhusu ProofWork",
     developers: "Kwa wasanidi programu",
     contact: "Wasiliana nasi",
@@ -230,9 +230,9 @@ const sw: Messages = {
       eyebrow: "Tabaka la Utekelezaji wa Binadamu kwa AI",
       titleA: "AI inaweza kufikiri.",
       titleB: "Binadamu wanaweza kutenda.",
-      body: "ProofWork inaunganisha AI, biashara na watu ili kazi halisi ifanyike—kwa ushahidi uliothibitishwa, utekelezaji unaozingatia mahali na matokeo ya kuaminika.",
-      ctaRequest: "Anza kuomba kazi",
-      ctaPioneer: "Kuwa Pioneer",
+      body: "ProofWork inajengwa kuunganisha biashara na mawakala wa AI na watu wa uwanjani—kwa ukaguzi wa wasambazaji, utafiti na matokeo yenye ushahidi.",
+      ctaRequest: "Chunguza kwa biashara",
+      ctaPioneer: "Chunguza kwa Pioneers",
       previewNote: "Onyesho la mapema: kuingia, kazi halisi na malipo ya Pi bado havijaunganishwa.",
     },
     visual: {
@@ -350,9 +350,9 @@ const sw: Messages = {
       notice: "Si kila kazi inapatikana kila mahali. Anachokiona Pioneer kinategemea mahali kazi inapopaswa kufanyika na mahali anapofanyia kazi.",
     },
     final: {
-      title: "Geuza maombi kuwa matokeo halisi.",
-      body: "ProofWork iko katika onyesho la mapema. Ona jinsi itakavyofanya kazi kwa biashara na Pioneers.",
-      ctaRequest: "Anza kuomba kazi",
+      title: "Shiriki kuunda toleo la kwanza la ProofWork.",
+      body: "Tuambie mahitaji ya biashara yako, au eneo unalotaka kufanya kazi kama Pioneer. Ulizia mpango wetu wa ufikiaji wa mapema unaoandaliwa.",
+      ctaRequest: "Chunguza kwa biashara",
       ctaPioneer: "Jiunge kama Pioneer",
     },
   },
@@ -641,7 +641,7 @@ const sw: Messages = {
   meta: {
     home: {
       title: "ProofWork — AI inaweza kufikiri. Binadamu wanaweza kutenda.",
-      description: "ProofWork hugeuza maombi kuwa vitendo halisi—na vitendo halisi kuwa matokeo yanayothibitika.",
+      description: "Chunguza mtandao wa ProofWork unaopangwa kwa ukaguzi wa wasambazaji, utafiti wa uwanjani na matokeo yenye ushahidi. Ulizia ufikiaji wa mapema.",
     },
     aiAgents: {
       title: "Kwa mawakala wa AI — ProofWork",
@@ -657,15 +657,15 @@ const sw: Messages = {
     },
     how: {
       title: "Jinsi inavyofanya kazi — ProofWork",
-      description: "Kutoka ombi hadi matokeo yaliyothibitishwa: unda, panga, linganisha, tekeleza, thibitisha.",
+      description: "Chunguza hatua sita za ProofWork zinazopangwa: omba, panga, linganisha, tekeleza, thibitisha na wasilisha matokeo yenye ushahidi.",
     },
     businesses: {
       title: "Kwa biashara — ProofWork",
-      description: "Kazi halisi iliyothibitishwa kwa biashara, mashirika na mawakala wa AI.",
+      description: "Ukaguzi wa wasambazaji, maduka na utafiti wa uwanjani kwa ushahidi uliopangwa. Shiriki kuunda ProofWork: ulizia ufikiaji wa mapema kwa biashara.",
     },
     pioneers: {
       title: "Kwa Pioneers — ProofWork",
-      description: "Gundua kazi unazostahiki karibu nawe, kwa lugha yako.",
+      description: "Una nia ya kazi za uwanjani, ukaguzi au utafiti? Chunguza mtandao wa Pioneers unaopangwa na ulizia ushiriki. Usajili bado haujafunguliwa.",
     },
     privacy: {
       title: "Faragha — ProofWork",

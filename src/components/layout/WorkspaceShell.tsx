@@ -59,7 +59,7 @@ function SidebarLink({ item, onNavigate }: { item: NavItem; onNavigate?: (() => 
   );
 }
 
-function WorkspaceSwitcher({ current }: { current: Workspace }) {
+function WorkspaceSwitcher({ current, onNavigate }: { current: Workspace; onNavigate?: (() => void) | undefined }) {
   const { t } = useTranslation();
   return (
     <div className="grid grid-cols-3 gap-1 rounded-lg bg-sidebar-accent/60 p-1" role="tablist" aria-label={t("common.workspace")}>
@@ -70,6 +70,7 @@ function WorkspaceSwitcher({ current }: { current: Workspace }) {
           <Link
             key={w}
             to={WORKSPACE_HOME[w]}
+            onClick={onNavigate}
             role="tab"
             aria-selected={active}
             className={cn(
@@ -93,7 +94,7 @@ function SidebarBody({ workspace, onNavigate }: { workspace: Workspace; onNaviga
       <Link to="/" className="px-2" onClick={onNavigate}>
         <Logo tone="light" />
       </Link>
-      <WorkspaceSwitcher current={workspace} />
+      <WorkspaceSwitcher current={workspace} onNavigate={onNavigate} />
       <div className="flex-1 overflow-y-auto">
         <NavLinks workspace={workspace} {...(onNavigate ? { onNavigate } : {})} />
       </div>
@@ -123,7 +124,8 @@ export function WorkspaceShell({ workspace, children }: { workspace: Workspace; 
       </aside>
 
       <div className="lg:ps-64">
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b bg-background/90 px-4 backdrop-blur sm:flex sm:px-6">
+          <div className="flex min-w-0 items-center gap-2">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t("common.menu")}>
@@ -137,11 +139,12 @@ export function WorkspaceShell({ workspace, children }: { workspace: Workspace; 
               <SidebarBody workspace={workspace} onNavigate={() => setOpen(false)} />
             </SheetContent>
           </Sheet>
-          <Link to="/" className="lg:hidden">
+          <Link to="/" className="min-w-0 lg:hidden">
             <Logo />
           </Link>
-          <div className="ms-auto flex items-center gap-2">
-            <SampleBadge />
+          </div>
+          <div className="ms-auto flex shrink-0 items-center gap-2">
+            <div className="hidden sm:block"><SampleBadge /></div>
             <LanguageSwitcher />
             <span className="flex size-8 items-center justify-center rounded-full bg-navy font-mono text-xs font-semibold text-navy-foreground" aria-hidden>
               {workspace === "pioneer" ? "AW" : workspace === "admin" ? "OP" : "SR"}

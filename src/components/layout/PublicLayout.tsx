@@ -7,6 +7,7 @@ import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { earlyAccessHref } from "@/components/public/contact";
 
 const PUBLIC_LINKS = [
   { to: "/product", key: "product" },
@@ -21,11 +22,11 @@ export function PublicHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-navy-border bg-navy/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
-        <Link to="/" aria-label="ProofWork">
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 sm:flex sm:px-6">
+        <Link to="/" aria-label="ProofWork" className="min-w-0 shrink-0">
           <Logo tone="light" />
         </Link>
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden min-w-0 items-center gap-1 xl:flex">
           {PUBLIC_LINKS.map((l) => (
             <Link
               key={l.to}
@@ -36,7 +37,7 @@ export function PublicHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex shrink-0 items-center gap-2">
           <LanguageSwitcher tone="dark" />
           <Button asChild variant="on-navy" size="sm" className="hidden sm:inline-flex">
             <Link to="/sign-in">{t("nav.signIn")}</Link>
@@ -46,7 +47,7 @@ export function PublicHeader() {
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="on-navy" size="icon" className="border-0 lg:hidden" aria-label={t("common.menu")}>
+              <Button variant="on-navy" size="icon" className="border-0 xl:hidden" aria-label={t("common.menu")}>
                 <Menu aria-hidden />
               </Button>
             </SheetTrigger>
@@ -117,7 +118,7 @@ export function PublicFooter() {
           <h2 className="eyebrow text-navy-foreground">{t("footer.company")}</h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Soon label={t("nav.about")} status={t("footer.soon")} /></li>
-            <li><Soon label={t("nav.contact")} status={t("footer.soon")} /></li>
+            <li><a className={link} href={earlyAccessHref(t("pages.common.emailSubject"), t("pages.common.emailBody"))}>{t("nav.contact")}</a></li>
             <li><Link to="/privacy" className={link}><Soon label={t("nav.privacy")} status={t("footer.draft")} /></Link></li>
             <li><Link to="/terms" className={link}><Soon label={t("nav.terms")} status={t("footer.draft")} /></Link></li>
           </ul>

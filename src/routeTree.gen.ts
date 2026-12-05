@@ -21,6 +21,29 @@ import { Route as ProductRouteImport } from './routes/product'
 import { Route as RequesterRouteImport } from './routes/requester'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AdminAuditRouteImport } from './routes/admin.audit'
+import { Route as AdminDisputesRouteImport } from './routes/admin.disputes'
+import { Route as AdminEvidenceRouteImport } from './routes/admin.evidence'
+import { Route as AdminPaymentsRouteImport } from './routes/admin.payments'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminTasksRouteImport } from './routes/admin.tasks'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as AdminVerificationRouteImport } from './routes/admin.verification'
+import { Route as PioneerActiveRouteImport } from './routes/pioneer.active'
+import { Route as PioneerCompletedRouteImport } from './routes/pioneer.completed'
+import { Route as PioneerDiscoverRouteImport } from './routes/pioneer.discover'
+import { Route as PioneerEarningsRouteImport } from './routes/pioneer.earnings'
+import { Route as PioneerEvidenceRouteImport } from './routes/pioneer.evidence'
+import { Route as PioneerReliabilityRouteImport } from './routes/pioneer.reliability'
+import { Route as PioneerServiceAreasRouteImport } from './routes/pioneer.service-areas'
+import { Route as PioneerSettingsRouteImport } from './routes/pioneer.settings'
+import { Route as RequesterEvidenceRouteImport } from './routes/requester.evidence'
+import { Route as RequesterOrganisationRouteImport } from './routes/requester.organisation'
+import { Route as RequesterProjectsRouteImport } from './routes/requester.projects'
+import { Route as RequesterReportsRouteImport } from './routes/requester.reports'
+import { Route as RequesterSettingsRouteImport } from './routes/requester.settings'
+import { Route as RequesterTasksRouteImport } from './routes/requester.tasks'
+import { Route as RequesterTasksNewRouteImport } from './routes/requester.tasks.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,49 +105,233 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminAuditRoute = AdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDisputesRoute = AdminDisputesRouteImport.update({
+  id: '/disputes',
+  path: '/disputes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEvidenceRoute = AdminEvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPaymentsRoute = AdminPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTasksRoute = AdminTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminVerificationRoute = AdminVerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => AdminRoute,
+} as any)
+const PioneerActiveRoute = PioneerActiveRouteImport.update({
+  id: '/active',
+  path: '/active',
+  getParentRoute: () => PioneerRoute,
+} as any)
+const PioneerCompletedRoute = PioneerCompletedRouteImport.update({
+  id: '/completed',
+  path: '/completed',
+  getParentRoute: () => PioneerRoute,
+} as any)
+const PioneerDiscoverRoute = PioneerDiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
+  getParentRoute: () => PioneerRoute,
+} as any)
+const PioneerEarningsRoute = PioneerEarningsRouteImport.update({
+  id: '/earnings',
+  path: '/earnings',
+  getParentRoute: () => PioneerRoute,
+} as any)
+const PioneerEvidenceRoute = PioneerEvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => PioneerRoute,
+} as any)
+const PioneerReliabilityRoute = PioneerReliabilityRouteImport.update({
+  id: '/reliability',
+  path: '/reliability',
+  getParentRoute: () => PioneerRoute,
+} as any)
+const PioneerServiceAreasRoute = PioneerServiceAreasRouteImport.update({
+  id: '/service-areas',
+  path: '/service-areas',
+  getParentRoute: () => PioneerRoute,
+} as any)
+const PioneerSettingsRoute = PioneerSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => PioneerRoute,
+} as any)
+const RequesterEvidenceRoute = RequesterEvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => RequesterRoute,
+} as any)
+const RequesterOrganisationRoute = RequesterOrganisationRouteImport.update({
+  id: '/organisation',
+  path: '/organisation',
+  getParentRoute: () => RequesterRoute,
+} as any)
+const RequesterProjectsRoute = RequesterProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => RequesterRoute,
+} as any)
+const RequesterReportsRoute = RequesterReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => RequesterRoute,
+} as any)
+const RequesterSettingsRoute = RequesterSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => RequesterRoute,
+} as any)
+const RequesterTasksRoute = RequesterTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => RequesterRoute,
+} as any)
+const RequesterTasksNewRoute = RequesterTasksNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => RequesterTasksRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/ai-agents': typeof AiAgentsRoute
   '/businesses': typeof BusinessesRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/pioneer': typeof PioneerRoute
+  '/pioneer': typeof PioneerRouteWithChildren
   '/pioneers': typeof PioneersRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
-  '/requester': typeof RequesterRoute
+  '/requester': typeof RequesterRouteWithChildren
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/disputes': typeof AdminDisputesRoute
+  '/admin/evidence': typeof AdminEvidenceRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/tasks': typeof AdminTasksRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin/verification': typeof AdminVerificationRoute
+  '/pioneer/active': typeof PioneerActiveRoute
+  '/pioneer/completed': typeof PioneerCompletedRoute
+  '/pioneer/discover': typeof PioneerDiscoverRoute
+  '/pioneer/earnings': typeof PioneerEarningsRoute
+  '/pioneer/evidence': typeof PioneerEvidenceRoute
+  '/pioneer/reliability': typeof PioneerReliabilityRoute
+  '/pioneer/service-areas': typeof PioneerServiceAreasRoute
+  '/pioneer/settings': typeof PioneerSettingsRoute
+  '/requester/evidence': typeof RequesterEvidenceRoute
+  '/requester/organisation': typeof RequesterOrganisationRoute
+  '/requester/projects': typeof RequesterProjectsRoute
+  '/requester/reports': typeof RequesterReportsRoute
+  '/requester/settings': typeof RequesterSettingsRoute
+  '/requester/tasks': typeof RequesterTasksRouteWithChildren
+  '/requester/tasks/new': typeof RequesterTasksNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/ai-agents': typeof AiAgentsRoute
   '/businesses': typeof BusinessesRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/pioneer': typeof PioneerRoute
+  '/pioneer': typeof PioneerRouteWithChildren
   '/pioneers': typeof PioneersRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
-  '/requester': typeof RequesterRoute
+  '/requester': typeof RequesterRouteWithChildren
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/disputes': typeof AdminDisputesRoute
+  '/admin/evidence': typeof AdminEvidenceRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/tasks': typeof AdminTasksRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin/verification': typeof AdminVerificationRoute
+  '/pioneer/active': typeof PioneerActiveRoute
+  '/pioneer/completed': typeof PioneerCompletedRoute
+  '/pioneer/discover': typeof PioneerDiscoverRoute
+  '/pioneer/earnings': typeof PioneerEarningsRoute
+  '/pioneer/evidence': typeof PioneerEvidenceRoute
+  '/pioneer/reliability': typeof PioneerReliabilityRoute
+  '/pioneer/service-areas': typeof PioneerServiceAreasRoute
+  '/pioneer/settings': typeof PioneerSettingsRoute
+  '/requester/evidence': typeof RequesterEvidenceRoute
+  '/requester/organisation': typeof RequesterOrganisationRoute
+  '/requester/projects': typeof RequesterProjectsRoute
+  '/requester/reports': typeof RequesterReportsRoute
+  '/requester/settings': typeof RequesterSettingsRoute
+  '/requester/tasks': typeof RequesterTasksRouteWithChildren
+  '/requester/tasks/new': typeof RequesterTasksNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/ai-agents': typeof AiAgentsRoute
   '/businesses': typeof BusinessesRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/pioneer': typeof PioneerRoute
+  '/pioneer': typeof PioneerRouteWithChildren
   '/pioneers': typeof PioneersRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
-  '/requester': typeof RequesterRoute
+  '/requester': typeof RequesterRouteWithChildren
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/disputes': typeof AdminDisputesRoute
+  '/admin/evidence': typeof AdminEvidenceRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/tasks': typeof AdminTasksRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin/verification': typeof AdminVerificationRoute
+  '/pioneer/active': typeof PioneerActiveRoute
+  '/pioneer/completed': typeof PioneerCompletedRoute
+  '/pioneer/discover': typeof PioneerDiscoverRoute
+  '/pioneer/earnings': typeof PioneerEarningsRoute
+  '/pioneer/evidence': typeof PioneerEvidenceRoute
+  '/pioneer/reliability': typeof PioneerReliabilityRoute
+  '/pioneer/service-areas': typeof PioneerServiceAreasRoute
+  '/pioneer/settings': typeof PioneerSettingsRoute
+  '/requester/evidence': typeof RequesterEvidenceRoute
+  '/requester/organisation': typeof RequesterOrganisationRoute
+  '/requester/projects': typeof RequesterProjectsRoute
+  '/requester/reports': typeof RequesterReportsRoute
+  '/requester/settings': typeof RequesterSettingsRoute
+  '/requester/tasks': typeof RequesterTasksRouteWithChildren
+  '/requester/tasks/new': typeof RequesterTasksNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,6 +348,29 @@ export interface FileRouteTypes {
     | '/requester'
     | '/sign-in'
     | '/terms'
+    | '/admin/audit'
+    | '/admin/disputes'
+    | '/admin/evidence'
+    | '/admin/payments'
+    | '/admin/settings'
+    | '/admin/tasks'
+    | '/admin/users'
+    | '/admin/verification'
+    | '/pioneer/active'
+    | '/pioneer/completed'
+    | '/pioneer/discover'
+    | '/pioneer/earnings'
+    | '/pioneer/evidence'
+    | '/pioneer/reliability'
+    | '/pioneer/service-areas'
+    | '/pioneer/settings'
+    | '/requester/evidence'
+    | '/requester/organisation'
+    | '/requester/projects'
+    | '/requester/reports'
+    | '/requester/settings'
+    | '/requester/tasks'
+    | '/requester/tasks/new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -155,6 +385,29 @@ export interface FileRouteTypes {
     | '/requester'
     | '/sign-in'
     | '/terms'
+    | '/admin/audit'
+    | '/admin/disputes'
+    | '/admin/evidence'
+    | '/admin/payments'
+    | '/admin/settings'
+    | '/admin/tasks'
+    | '/admin/users'
+    | '/admin/verification'
+    | '/pioneer/active'
+    | '/pioneer/completed'
+    | '/pioneer/discover'
+    | '/pioneer/earnings'
+    | '/pioneer/evidence'
+    | '/pioneer/reliability'
+    | '/pioneer/service-areas'
+    | '/pioneer/settings'
+    | '/requester/evidence'
+    | '/requester/organisation'
+    | '/requester/projects'
+    | '/requester/reports'
+    | '/requester/settings'
+    | '/requester/tasks'
+    | '/requester/tasks/new'
   id:
     | '__root__'
     | '/'
@@ -169,19 +422,42 @@ export interface FileRouteTypes {
     | '/requester'
     | '/sign-in'
     | '/terms'
+    | '/admin/audit'
+    | '/admin/disputes'
+    | '/admin/evidence'
+    | '/admin/payments'
+    | '/admin/settings'
+    | '/admin/tasks'
+    | '/admin/users'
+    | '/admin/verification'
+    | '/pioneer/active'
+    | '/pioneer/completed'
+    | '/pioneer/discover'
+    | '/pioneer/earnings'
+    | '/pioneer/evidence'
+    | '/pioneer/reliability'
+    | '/pioneer/service-areas'
+    | '/pioneer/settings'
+    | '/requester/evidence'
+    | '/requester/organisation'
+    | '/requester/projects'
+    | '/requester/reports'
+    | '/requester/settings'
+    | '/requester/tasks'
+    | '/requester/tasks/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AiAgentsRoute: typeof AiAgentsRoute
   BusinessesRoute: typeof BusinessesRoute
   HowItWorksRoute: typeof HowItWorksRoute
-  PioneerRoute: typeof PioneerRoute
+  PioneerRoute: typeof PioneerRouteWithChildren
   PioneersRoute: typeof PioneersRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductRoute: typeof ProductRoute
-  RequesterRoute: typeof RequesterRoute
+  RequesterRoute: typeof RequesterRouteWithChildren
   SignInRoute: typeof SignInRoute
   TermsRoute: typeof TermsRoute
 }
@@ -272,20 +548,264 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/audit': {
+      id: '/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AdminAuditRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/disputes': {
+      id: '/admin/disputes'
+      path: '/disputes'
+      fullPath: '/admin/disputes'
+      preLoaderRoute: typeof AdminDisputesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/evidence': {
+      id: '/admin/evidence'
+      path: '/evidence'
+      fullPath: '/admin/evidence'
+      preLoaderRoute: typeof AdminEvidenceRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/payments': {
+      id: '/admin/payments'
+      path: '/payments'
+      fullPath: '/admin/payments'
+      preLoaderRoute: typeof AdminPaymentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/tasks': {
+      id: '/admin/tasks'
+      path: '/tasks'
+      fullPath: '/admin/tasks'
+      preLoaderRoute: typeof AdminTasksRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/verification': {
+      id: '/admin/verification'
+      path: '/verification'
+      fullPath: '/admin/verification'
+      preLoaderRoute: typeof AdminVerificationRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/pioneer/active': {
+      id: '/pioneer/active'
+      path: '/active'
+      fullPath: '/pioneer/active'
+      preLoaderRoute: typeof PioneerActiveRouteImport
+      parentRoute: typeof PioneerRoute
+    }
+    '/pioneer/completed': {
+      id: '/pioneer/completed'
+      path: '/completed'
+      fullPath: '/pioneer/completed'
+      preLoaderRoute: typeof PioneerCompletedRouteImport
+      parentRoute: typeof PioneerRoute
+    }
+    '/pioneer/discover': {
+      id: '/pioneer/discover'
+      path: '/discover'
+      fullPath: '/pioneer/discover'
+      preLoaderRoute: typeof PioneerDiscoverRouteImport
+      parentRoute: typeof PioneerRoute
+    }
+    '/pioneer/earnings': {
+      id: '/pioneer/earnings'
+      path: '/earnings'
+      fullPath: '/pioneer/earnings'
+      preLoaderRoute: typeof PioneerEarningsRouteImport
+      parentRoute: typeof PioneerRoute
+    }
+    '/pioneer/evidence': {
+      id: '/pioneer/evidence'
+      path: '/evidence'
+      fullPath: '/pioneer/evidence'
+      preLoaderRoute: typeof PioneerEvidenceRouteImport
+      parentRoute: typeof PioneerRoute
+    }
+    '/pioneer/reliability': {
+      id: '/pioneer/reliability'
+      path: '/reliability'
+      fullPath: '/pioneer/reliability'
+      preLoaderRoute: typeof PioneerReliabilityRouteImport
+      parentRoute: typeof PioneerRoute
+    }
+    '/pioneer/service-areas': {
+      id: '/pioneer/service-areas'
+      path: '/service-areas'
+      fullPath: '/pioneer/service-areas'
+      preLoaderRoute: typeof PioneerServiceAreasRouteImport
+      parentRoute: typeof PioneerRoute
+    }
+    '/pioneer/settings': {
+      id: '/pioneer/settings'
+      path: '/settings'
+      fullPath: '/pioneer/settings'
+      preLoaderRoute: typeof PioneerSettingsRouteImport
+      parentRoute: typeof PioneerRoute
+    }
+    '/requester/evidence': {
+      id: '/requester/evidence'
+      path: '/evidence'
+      fullPath: '/requester/evidence'
+      preLoaderRoute: typeof RequesterEvidenceRouteImport
+      parentRoute: typeof RequesterRoute
+    }
+    '/requester/organisation': {
+      id: '/requester/organisation'
+      path: '/organisation'
+      fullPath: '/requester/organisation'
+      preLoaderRoute: typeof RequesterOrganisationRouteImport
+      parentRoute: typeof RequesterRoute
+    }
+    '/requester/projects': {
+      id: '/requester/projects'
+      path: '/projects'
+      fullPath: '/requester/projects'
+      preLoaderRoute: typeof RequesterProjectsRouteImport
+      parentRoute: typeof RequesterRoute
+    }
+    '/requester/reports': {
+      id: '/requester/reports'
+      path: '/reports'
+      fullPath: '/requester/reports'
+      preLoaderRoute: typeof RequesterReportsRouteImport
+      parentRoute: typeof RequesterRoute
+    }
+    '/requester/settings': {
+      id: '/requester/settings'
+      path: '/settings'
+      fullPath: '/requester/settings'
+      preLoaderRoute: typeof RequesterSettingsRouteImport
+      parentRoute: typeof RequesterRoute
+    }
+    '/requester/tasks': {
+      id: '/requester/tasks'
+      path: '/tasks'
+      fullPath: '/requester/tasks'
+      preLoaderRoute: typeof RequesterTasksRouteImport
+      parentRoute: typeof RequesterRoute
+    }
+    '/requester/tasks/new': {
+      id: '/requester/tasks/new'
+      path: '/new'
+      fullPath: '/requester/tasks/new'
+      preLoaderRoute: typeof RequesterTasksNewRouteImport
+      parentRoute: typeof RequesterTasksRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminAuditRoute: typeof AdminAuditRoute
+  AdminDisputesRoute: typeof AdminDisputesRoute
+  AdminEvidenceRoute: typeof AdminEvidenceRoute
+  AdminPaymentsRoute: typeof AdminPaymentsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminTasksRoute: typeof AdminTasksRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminVerificationRoute: typeof AdminVerificationRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAuditRoute: AdminAuditRoute,
+  AdminDisputesRoute: AdminDisputesRoute,
+  AdminEvidenceRoute: AdminEvidenceRoute,
+  AdminPaymentsRoute: AdminPaymentsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminTasksRoute: AdminTasksRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminVerificationRoute: AdminVerificationRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface PioneerRouteChildren {
+  PioneerActiveRoute: typeof PioneerActiveRoute
+  PioneerCompletedRoute: typeof PioneerCompletedRoute
+  PioneerDiscoverRoute: typeof PioneerDiscoverRoute
+  PioneerEarningsRoute: typeof PioneerEarningsRoute
+  PioneerEvidenceRoute: typeof PioneerEvidenceRoute
+  PioneerReliabilityRoute: typeof PioneerReliabilityRoute
+  PioneerServiceAreasRoute: typeof PioneerServiceAreasRoute
+  PioneerSettingsRoute: typeof PioneerSettingsRoute
+}
+
+const PioneerRouteChildren: PioneerRouteChildren = {
+  PioneerActiveRoute: PioneerActiveRoute,
+  PioneerCompletedRoute: PioneerCompletedRoute,
+  PioneerDiscoverRoute: PioneerDiscoverRoute,
+  PioneerEarningsRoute: PioneerEarningsRoute,
+  PioneerEvidenceRoute: PioneerEvidenceRoute,
+  PioneerReliabilityRoute: PioneerReliabilityRoute,
+  PioneerServiceAreasRoute: PioneerServiceAreasRoute,
+  PioneerSettingsRoute: PioneerSettingsRoute,
+}
+
+const PioneerRouteWithChildren =
+  PioneerRoute._addFileChildren(PioneerRouteChildren)
+
+interface RequesterTasksRouteChildren {
+  RequesterTasksNewRoute: typeof RequesterTasksNewRoute
+}
+
+const RequesterTasksRouteChildren: RequesterTasksRouteChildren = {
+  RequesterTasksNewRoute: RequesterTasksNewRoute,
+}
+
+const RequesterTasksRouteWithChildren = RequesterTasksRoute._addFileChildren(
+  RequesterTasksRouteChildren,
+)
+
+interface RequesterRouteChildren {
+  RequesterEvidenceRoute: typeof RequesterEvidenceRoute
+  RequesterOrganisationRoute: typeof RequesterOrganisationRoute
+  RequesterProjectsRoute: typeof RequesterProjectsRoute
+  RequesterReportsRoute: typeof RequesterReportsRoute
+  RequesterSettingsRoute: typeof RequesterSettingsRoute
+  RequesterTasksRoute: typeof RequesterTasksRouteWithChildren
+}
+
+const RequesterRouteChildren: RequesterRouteChildren = {
+  RequesterEvidenceRoute: RequesterEvidenceRoute,
+  RequesterOrganisationRoute: RequesterOrganisationRoute,
+  RequesterProjectsRoute: RequesterProjectsRoute,
+  RequesterReportsRoute: RequesterReportsRoute,
+  RequesterSettingsRoute: RequesterSettingsRoute,
+  RequesterTasksRoute: RequesterTasksRouteWithChildren,
+}
+
+const RequesterRouteWithChildren = RequesterRoute._addFileChildren(
+  RequesterRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   AiAgentsRoute: AiAgentsRoute,
   BusinessesRoute: BusinessesRoute,
   HowItWorksRoute: HowItWorksRoute,
-  PioneerRoute: PioneerRoute,
+  PioneerRoute: PioneerRouteWithChildren,
   PioneersRoute: PioneersRoute,
   PrivacyRoute: PrivacyRoute,
   ProductRoute: ProductRoute,
-  RequesterRoute: RequesterRoute,
+  RequesterRoute: RequesterRouteWithChildren,
   SignInRoute: SignInRoute,
   TermsRoute: TermsRoute,
 }

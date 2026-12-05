@@ -3,6 +3,7 @@ import { ArrowRight, Bot, Building2, Check, Compass, FileCheck2, Globe2, MapPin,
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
+import { EarlyAccessButton } from "@/components/public/PublicSections";
 
 const wrap = "mx-auto max-w-6xl px-4 sm:px-6";
 
@@ -25,8 +26,8 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-navy-muted sm:text-lg">{t("landing.hero.body")}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild variant="accent" size="lg"><Link to="/businesses">{t("landing.hero.ctaRequest")}<ArrowRight aria-hidden /></Link></Button>
-            <Button asChild variant="on-navy" size="lg"><Link to="/pioneers">{t("landing.hero.ctaPioneer")}</Link></Button>
+            <Button asChild variant="accent" size="lg" className="h-auto min-h-11 whitespace-normal py-3"><Link to="/businesses">{t("landing.hero.ctaRequest")}<ArrowRight aria-hidden /></Link></Button>
+            <Button asChild variant="on-navy" size="lg" className="h-auto min-h-11 whitespace-normal py-3"><Link to="/pioneers">{t("landing.hero.ctaPioneer")}</Link></Button>
           </div>
           <p className="mt-5 font-mono text-xs text-navy-muted">{t("landing.hero.previewNote")}</p>
         </div>
@@ -51,7 +52,7 @@ function FlowVisual() {
         </li>
         <li className={stage}>
           <p className="eyebrow text-teal">02 · {v("stageHuman")}</p>
-          <p className="mt-2 flex items-center gap-2"><MapPin className="size-4 text-teal" aria-hidden />{v("pioneer")} <span className="ms-auto rounded bg-teal/15 px-2 py-0.5 text-xs text-teal">{v("onSite")}</span></p>
+          <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2"><p className="flex min-w-0 items-start gap-2"><MapPin className="size-4 shrink-0 text-teal" aria-hidden />{v("pioneer")}</p><span className="max-w-24 rounded bg-teal/15 px-2 py-0.5 text-xs text-teal">{v("onSite")}</span></div>
         </li>
         <li className={stage}>
           <p className="eyebrow text-teal">03 · {v("stageEvidence")}</p>
@@ -251,9 +252,10 @@ export function FinalCta() {
       <h2 className="mx-auto max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{t("landing.final.title")}</h2>
       <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{t("landing.final.body")}</p>
       <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-        <Button asChild size="lg"><Link to="/businesses">{t("landing.final.ctaRequest")}</Link></Button>
-        <Button asChild size="lg" variant="outline"><Link to="/pioneers">{t("landing.final.ctaPioneer")}</Link></Button>
+        <EarlyAccessButton page="businesses" />
+        <EarlyAccessButton page="pioneers" />
       </div>
+      <p className="mx-auto mt-5 max-w-xl text-sm text-muted-foreground">{t("pages.businesses.earlyNote")}</p>
     </section>
   );
 }

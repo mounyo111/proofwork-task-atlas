@@ -36,3 +36,4 @@ use the editor.
 - Expanded public-page copy lives in typed `locales/pages` modules merged into the existing resources; this preserves one cookie-driven language system.
 - Public-page SEO uses `publicPageHead` with leaf-only canonicals; keep them self-referencing and relative until a verified production address exists, rather than canonicalising to a preview host. Share images use immutable, optimised copies of the photos displayed on those pages.
 - Early-access enquiry controls are email links using a single shared contact helper, not submission forms; they require visitors to send from their email app and must not imply enrolment or automatic delivery.
+- Unbuilt workspace destinations render shared, explicitly planned preview screens in nested routes; preserve navigation without implying operational workflows, and keep these previews out of search results.

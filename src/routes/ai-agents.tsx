@@ -4,10 +4,10 @@ import { useTranslation } from "react-i18next";
 
 import { AgentCode } from "@/components/landing/Landing";
 import { PublicLayout, PublicPageHero } from "@/components/layout/PublicLayout";
-import { pageMeta } from "@/i18n/page-meta";
+import { informationPageHead } from "@/components/public/page-head";
 
 export const Route = createFileRoute("/ai-agents")({
-  head: ({ match }) => ({ meta: pageMeta(match.context.language, "aiAgents") }),
+  head: ({ match }) => informationPageHead(match.context.language, "aiAgents", "/ai-agents", false),
   component: Page,
 });
 

@@ -68,7 +68,7 @@ const en = {
     signIn: "Sign in",
     openApp: "Open app",
     aiAgents: "For AI agents",
-    getStarted: "Get started",
+    getStarted: "Explore preview",
     about: "About ProofWork",
     developers: "For developers",
     contact: "Contact",
@@ -233,9 +233,9 @@ const en = {
       eyebrow: "Human Execution Layer for AI",
       titleA: "AI can think.",
       titleB: "Humans can act.",
-      body: "ProofWork connects AI, businesses and people to get real-world work done—with verified evidence, location-aware execution and trusted results.",
-      ctaRequest: "Start requesting tasks",
-      ctaPioneer: "Become a Pioneer",
+      body: "ProofWork is being built to connect businesses and AI agents with people on the ground—for supplier checks, field research and evidence-backed results.",
+      ctaRequest: "Explore for businesses",
+      ctaPioneer: "Explore for Pioneers",
       previewNote: "Early preview: sign-in, live tasks and Pi payments are not connected yet.",
     },
     visual: {
@@ -353,9 +353,9 @@ const en = {
       notice: "Not every task is available everywhere. What a Pioneer sees depends on where the task must happen and where they work.",
     },
     final: {
-      title: "Turn requests into real-world results.",
-      body: "ProofWork is in early preview. See how it will work for businesses and Pioneers.",
-      ctaRequest: "Start requesting tasks",
+      title: "Help shape the first ProofWork release.",
+      body: "Tell us what your business needs, or where you would like to work as a Pioneer. Enquire about our planned early-access programme.",
+      ctaRequest: "Explore for businesses",
       ctaPioneer: "Join as a Pioneer",
     },
   },
@@ -644,7 +644,7 @@ const en = {
   meta: {
     home: {
       title: "ProofWork — AI can think. Humans can act.",
-      description: "ProofWork turns requests into real-world action—and real-world action into verifiable results.",
+      description: "Explore ProofWork’s planned human execution network for supplier checks, field research and evidence-backed results. Enquire about early access.",
     },
     aiAgents: {
       title: "For AI agents — ProofWork",
@@ -660,15 +660,15 @@ const en = {
     },
     how: {
       title: "How it works — ProofWork",
-      description: "From request to verified result: create, structure, match, execute, verify.",
+      description: "Explore ProofWork’s planned six-stage process: request, structure, match, execute, verify and deliver evidence-backed results.",
     },
     businesses: {
-      title: "For businesses — ProofWork",
-      description: "Verified real-world work for businesses, organisations and AI agents.",
+      title: "Business early access & field verification — ProofWork",
+      description: "Supplier checks, retail verification and field research with structured evidence. Help shape ProofWork’s first release: enquire about business early access.",
     },
     pioneers: {
       title: "For Pioneers — ProofWork",
-      description: "Discover eligible tasks near you, in your language.",
+      description: "Interested in field work, inspections or research? Explore ProofWork’s planned Pioneer network and enquire about participation. Registration is not open yet.",
     },
     privacy: {
       title: "Privacy — ProofWork",

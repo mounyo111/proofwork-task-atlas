@@ -1,5 +1,11 @@
 # ProofWork — Stage 1 roadmap
 
+## Website quality and conversion review
+- [ ] Add translated subject and message to all enquiry links, including the landing page.
+- [ ] Review public messaging, metadata and mobile layouts without removing existing features.
+- [ ] Exercise all existing navigation and controls in both languages and report actual results.
+- [ ] Deliver launch-readiness report; do not publish or change the domain.
+
 - [ ] Design system (navy / teal, IBM Plex) and app shell
 - [x] i18n foundation (English + Kiswahili, RTL-ready, persistent preference) — release-verified against production build
 - [ ] GeoMatch eligibility rules (pure module + tests) enforced in a server function

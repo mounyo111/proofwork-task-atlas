@@ -4,10 +4,19 @@ import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { publicPageHead } from "@/components/public/page-head";
+import { WORKSPACE_NAV } from "@/config/navigation";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
+  for (const group of Object.values(WORKSPACE_NAV).flat()) {
+    for (const item of group.items) {
+      it(`preserves a destination for ${item.to}`, () => {
+        const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+        expect(router.matchRoutes(item.to).at(-1)?.routeId).toBe(item.to);
+      });
+    }
+  }
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
