@@ -1,0 +1,94 @@
+CREATE TYPE public.app_role AS ENUM ('admin');
+CREATE TABLE public.user_roles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE, role public.app_role NOT NULL, UNIQUE(user_id,role));
+GRANT SELECT ON public.user_roles TO authenticated; GRANT ALL ON public.user_roles TO service_role;
+ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
+CREATE FUNCTION public.has_role(_user_id uuid, _role public.app_role) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS(SELECT 1 FROM public.user_roles WHERE user_id=_user_id AND role=_role) $$;
+REVOKE EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) FROM public,anon; GRANT EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) TO authenticated,service_role;
+CREATE POLICY roles_read ON public.user_roles FOR SELECT TO authenticated USING(user_id=(select auth.uid()));
+CREATE TABLE public.workspace_settings (user_id uuid PRIMARY KEY, display_name text NOT NULL DEFAULT '', organisation_name text NOT NULL DEFAULT '', languages text[] NOT NULL DEFAULT ARRAY['en'], skills text[] NOT NULL DEFAULT '{}', updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE ON public.workspace_settings TO authenticated; GRANT ALL ON public.workspace_settings TO service_role;
+ALTER TABLE public.workspace_settings ENABLE ROW LEVEL SECURITY;
+CREATE POLICY settings_read ON public.workspace_settings FOR SELECT TO authenticated USING(user_id=(select auth.uid()) OR (select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY settings_insert ON public.workspace_settings FOR INSERT TO authenticated WITH CHECK(user_id=(select auth.uid()));
+CREATE POLICY settings_update ON public.workspace_settings FOR UPDATE TO authenticated USING(user_id=(select auth.uid())) WITH CHECK(user_id=(select auth.uid()));
+CREATE TABLE public.service_areas (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, label text NOT NULL, country text NOT NULL, region text NOT NULL, latitude double precision NOT NULL CHECK(latitude BETWEEN -90 AND 90), longitude double precision NOT NULL CHECK(longitude BETWEEN -180 AND 180), radius_km double precision NOT NULL CHECK(radius_km>0 AND radius_km<=200), created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,DELETE ON public.service_areas TO authenticated; GRANT ALL ON public.service_areas TO service_role;
+ALTER TABLE public.service_areas ENABLE ROW LEVEL SECURITY;
+CREATE INDEX service_areas_owner_idx ON public.service_areas(user_id,created_at DESC);
+CREATE POLICY areas_read ON public.service_areas FOR SELECT TO authenticated USING(user_id=(select auth.uid()));
+CREATE POLICY areas_insert ON public.service_areas FOR INSERT TO authenticated WITH CHECK(user_id=(select auth.uid()));
+CREATE POLICY areas_delete ON public.service_areas FOR DELETE TO authenticated USING(user_id=(select auth.uid()));
+CREATE TABLE public.projects (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), owner_id uuid NOT NULL, name text NOT NULL CHECK(length(name) BETWEEN 2 AND 120), created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,DELETE ON public.projects TO authenticated; GRANT ALL ON public.projects TO service_role;
+ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
+CREATE INDEX projects_owner_idx ON public.projects(owner_id,created_at DESC);
+CREATE POLICY projects_read ON public.projects FOR SELECT TO authenticated USING(owner_id=(select auth.uid()) OR (select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY projects_insert ON public.projects FOR INSERT TO authenticated WITH CHECK(owner_id=(select auth.uid()));
+CREATE POLICY projects_delete ON public.projects FOR DELETE TO authenticated USING(owner_id=(select auth.uid()));
+CREATE TABLE public.tasks (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), owner_id uuid NOT NULL, project_id uuid REFERENCES public.projects(id) ON DELETE SET NULL, title text NOT NULL, description text NOT NULL, category text NOT NULL, execution_mode text NOT NULL CHECK(execution_mode IN ('remote','physical','regional','countrywide','multi_location')), locations jsonb NOT NULL DEFAULT '[]', regions text[] NOT NULL DEFAULT '{}', location_verification text NOT NULL, evidence_requirements jsonb NOT NULL, workers_needed integer NOT NULL CHECK(workers_needed BETWEEN 1 AND 1000), deadline timestamptz NOT NULL, reward_pi numeric, original_language text NOT NULL CHECK(original_language IN ('en','sw')), instructions text NOT NULL DEFAULT '', status text NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','open','assigned','submitted','verified','rejected','disputed','cancelled')), created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE ON public.tasks TO authenticated; GRANT ALL ON public.tasks TO service_role;
+ALTER TABLE public.tasks ENABLE ROW LEVEL SECURITY;
+CREATE INDEX tasks_owner_idx ON public.tasks(owner_id,created_at DESC); CREATE INDEX tasks_project_idx ON public.tasks(project_id); CREATE INDEX tasks_status_idx ON public.tasks(status,created_at DESC);
+CREATE TABLE public.assignments (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), task_id uuid NOT NULL UNIQUE REFERENCES public.tasks(id) ON DELETE CASCADE, worker_id uuid NOT NULL, status text NOT NULL DEFAULT 'assigned' CHECK(status IN ('assigned','submitted','verified','rejected','disputed')), created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.assignments TO authenticated; GRANT ALL ON public.assignments TO service_role;
+ALTER TABLE public.assignments ENABLE ROW LEVEL SECURITY;
+CREATE INDEX assignments_worker_idx ON public.assignments(worker_id,created_at DESC);
+CREATE POLICY assignments_read ON public.assignments FOR SELECT TO authenticated USING(worker_id=(select auth.uid()) OR task_id IN (SELECT id FROM public.tasks WHERE owner_id=(select auth.uid())) OR (select public.has_role((select auth.uid()),'admin')));
+CREATE FUNCTION public.is_task_participant(_task_id uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS(SELECT 1 FROM public.tasks WHERE id=_task_id AND owner_id=auth.uid()) OR EXISTS(SELECT 1 FROM public.assignments WHERE task_id=_task_id AND worker_id=auth.uid()) $$;
+REVOKE EXECUTE ON FUNCTION public.is_task_participant(uuid) FROM public,anon; GRANT EXECUTE ON FUNCTION public.is_task_participant(uuid) TO authenticated,service_role;
+CREATE POLICY tasks_read ON public.tasks FOR SELECT TO authenticated USING(owner_id=(select auth.uid()) OR (status='open' AND execution_mode='remote') OR public.is_task_participant(id) OR (select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY tasks_insert ON public.tasks FOR INSERT TO authenticated WITH CHECK(owner_id=(select auth.uid()) AND status='draft' AND (project_id IS NULL OR project_id IN(SELECT id FROM public.projects WHERE owner_id=(select auth.uid()))));
+CREATE POLICY tasks_update ON public.tasks FOR UPDATE TO authenticated USING(owner_id=(select auth.uid()) AND status='draft') WITH CHECK(owner_id=(select auth.uid()) AND status='draft' AND (project_id IS NULL OR project_id IN(SELECT id FROM public.projects WHERE owner_id=(select auth.uid()))));
+CREATE TABLE public.evidence (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), assignment_id uuid NOT NULL UNIQUE REFERENCES public.assignments(id) ON DELETE CASCADE, task_id uuid NOT NULL REFERENCES public.tasks(id) ON DELETE CASCADE, worker_id uuid NOT NULL, report text NOT NULL CHECK(length(report) BETWEEN 20 AND 10000), decision_note text NOT NULL DEFAULT '', reviewer_id uuid, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.evidence TO authenticated; GRANT ALL ON public.evidence TO service_role;
+ALTER TABLE public.evidence ENABLE ROW LEVEL SECURITY;
+CREATE INDEX evidence_task_idx ON public.evidence(task_id); CREATE INDEX evidence_worker_idx ON public.evidence(worker_id,created_at DESC);
+CREATE POLICY evidence_read ON public.evidence FOR SELECT TO authenticated USING(public.is_task_participant(task_id) OR (select public.has_role((select auth.uid()),'admin')));
+CREATE TABLE public.disputes (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), task_id uuid NOT NULL REFERENCES public.tasks(id) ON DELETE CASCADE, opened_by uuid NOT NULL, reason text NOT NULL CHECK(length(reason) BETWEEN 20 AND 2000), status text NOT NULL DEFAULT 'open' CHECK(status IN ('open','resolved')), resolution text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.disputes TO authenticated; GRANT ALL ON public.disputes TO service_role;
+ALTER TABLE public.disputes ENABLE ROW LEVEL SECURITY;
+CREATE INDEX disputes_task_idx ON public.disputes(task_id); CREATE INDEX disputes_opener_idx ON public.disputes(opened_by,created_at DESC);
+CREATE POLICY disputes_read ON public.disputes FOR SELECT TO authenticated USING(public.is_task_participant(task_id) OR (select public.has_role((select auth.uid()),'admin')));
+CREATE TABLE public.audit_logs (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), actor_id uuid NOT NULL, task_id uuid REFERENCES public.tasks(id) ON DELETE CASCADE, action text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.audit_logs TO authenticated; GRANT ALL ON public.audit_logs TO service_role;
+ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
+CREATE INDEX audit_task_idx ON public.audit_logs(task_id); CREATE INDEX audit_actor_idx ON public.audit_logs(actor_id,created_at DESC);
+CREATE POLICY audit_read ON public.audit_logs FOR SELECT TO authenticated USING((select public.has_role((select auth.uid()),'admin')));
+CREATE FUNCTION public.task_action(_task_id uuid,_action text,_text text DEFAULT '') RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
+DECLARE t public.tasks; a public.assignments; result_id uuid; uid uuid := auth.uid();
+BEGIN
+ IF uid IS NULL THEN RAISE EXCEPTION 'Unauthorized'; END IF;
+ SELECT * INTO t FROM public.tasks WHERE id=_task_id FOR UPDATE;
+ IF NOT FOUND THEN RAISE EXCEPTION 'Task unavailable'; END IF;
+ SELECT * INTO a FROM public.assignments WHERE task_id=t.id;
+ IF _action='publish' THEN
+  IF t.owner_id<>uid OR t.status<>'draft' THEN RAISE EXCEPTION 'Forbidden'; END IF;
+  IF t.execution_mode<>'remote' OR t.reward_pi IS NOT NULL OR t.workers_needed<>1 OR t.evidence_requirements<>'[{"type":"written_report","count":1}]'::jsonb OR t.deadline<=now()+interval '1 hour' THEN RAISE EXCEPTION 'Pilot configuration unsupported'; END IF;
+  UPDATE public.tasks SET status='open' WHERE id=t.id;
+ ELSIF _action='cancel' THEN
+  IF t.owner_id<>uid OR t.status NOT IN('draft','open') THEN RAISE EXCEPTION 'Forbidden'; END IF;
+  UPDATE public.tasks SET status='cancelled' WHERE id=t.id;
+ ELSIF _action='accept' THEN
+  IF t.owner_id=uid OR t.status<>'open' OR t.deadline<=now() OR t.execution_mode<>'remote' THEN RAISE EXCEPTION 'Task unavailable'; END IF;
+  IF NOT EXISTS(SELECT 1 FROM public.workspace_settings WHERE user_id=uid AND t.original_language=ANY(languages)) THEN RAISE EXCEPTION 'Language mismatch'; END IF;
+  INSERT INTO public.assignments(task_id,worker_id) VALUES(t.id,uid) RETURNING id INTO result_id;
+  UPDATE public.tasks SET status='assigned' WHERE id=t.id;
+ ELSIF _action='submit' THEN
+  IF a.worker_id IS DISTINCT FROM uid OR a.status<>'assigned' OR t.deadline<=now() OR length(trim(_text)) NOT BETWEEN 20 AND 10000 THEN RAISE EXCEPTION 'Submission unavailable'; END IF;
+  INSERT INTO public.evidence(assignment_id,task_id,worker_id,report) VALUES(a.id,t.id,uid,trim(_text)) RETURNING id INTO result_id;
+  UPDATE public.assignments SET status='submitted' WHERE id=a.id; UPDATE public.tasks SET status='submitted' WHERE id=t.id;
+ ELSIF _action IN('verify','reject') THEN
+  IF NOT public.has_role(uid,'admin') OR uid=t.owner_id OR uid=a.worker_id OR a.status<>'submitted' OR length(trim(_text)) NOT BETWEEN 20 AND 2000 THEN RAISE EXCEPTION 'Independent review required'; END IF;
+  UPDATE public.evidence SET reviewer_id=uid,decision_note=trim(_text) WHERE task_id=t.id;
+  UPDATE public.assignments SET status=CASE WHEN _action='verify' THEN 'verified' ELSE 'rejected' END WHERE id=a.id;
+  UPDATE public.tasks SET status=CASE WHEN _action='verify' THEN 'verified' ELSE 'rejected' END WHERE id=t.id;
+ ELSIF _action='dispute' THEN
+  IF NOT public.is_task_participant(t.id) OR t.status NOT IN('verified','rejected') OR length(trim(_text)) NOT BETWEEN 20 AND 2000 THEN RAISE EXCEPTION 'Dispute unavailable'; END IF;
+  INSERT INTO public.disputes(task_id,opened_by,reason) VALUES(t.id,uid,trim(_text)) RETURNING id INTO result_id;
+  UPDATE public.tasks SET status='disputed' WHERE id=t.id; UPDATE public.assignments SET status='disputed' WHERE id=a.id;
+ ELSE RAISE EXCEPTION 'Unknown action'; END IF;
+ INSERT INTO public.audit_logs(actor_id,task_id,action) VALUES(uid,t.id,_action);
+ RETURN coalesce(result_id,t.id);
+END $$;
+REVOKE EXECUTE ON FUNCTION public.task_action(uuid,text,text) FROM public,anon; GRANT EXECUTE ON FUNCTION public.task_action(uuid,text,text) TO authenticated;
+COMMENT ON FUNCTION public.task_action(uuid,text,text) IS 'Limited remote written-report pilot. No payments, automated verification, or physical publication.';

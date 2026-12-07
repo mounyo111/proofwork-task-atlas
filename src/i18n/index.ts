@@ -11,9 +11,11 @@ import { initReactI18next } from "react-i18next";
 import type { LanguageCode } from "@/domain/types";
 import en from "./locales/en";
 import sw from "./locales/sw";
+import operationalEn from "./locales/operational/en";
+import operationalSw from "./locales/operational/sw";
 import { DEFAULT_LANGUAGE } from "./languages";
 
-const resources = { en: { translation: en }, sw: { translation: sw } };
+const resources = { en: { translation: { ...en, operational: operationalEn } }, sw: { translation: { ...sw, operational: operationalSw } } };
 
 if (!i18n.isInitialized) {
   void i18n.use(initReactI18next).init({

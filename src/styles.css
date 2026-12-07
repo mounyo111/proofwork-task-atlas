@@ -89,6 +89,9 @@
 }
 
 :root {
+  --google-background: #FFFFFF;
+  --google-border: #747775;
+  --google-foreground: #1F1F1F;
   --radius: 0.5rem;
 
   --navy: oklch(0.22 0.055 258);
@@ -199,3 +202,5 @@
   background: var(--surface);
   z-index: 0;
 }
+
+.google-sign-in { background: var(--google-background); border-color: var(--google-border); color: var(--google-foreground); font-size: 14px; }

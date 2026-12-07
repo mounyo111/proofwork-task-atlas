@@ -1,5 +1,12 @@
 # ProofWork — Stage 1 roadmap
 
+## Phase 2 — operational readiness
+- [ ] Audit all workspace destinations and document functionality and launch blockers.
+- [ ] Implement authenticated, persisted workspace foundations and core task/evidence flows.
+- [ ] Verify enquiry handling, navigation, metadata and share images.
+- [ ] Run English/Kiswahili, desktop/mobile and authenticated regression checks.
+- [ ] Deliver a detailed completed/partial/outstanding report; keep unpublished.
+
 ## Website quality and conversion review
 - [x] Add translated subject and message to all enquiry links, including the landing page.
 - [x] Review public messaging, metadata and mobile layouts without removing existing features.

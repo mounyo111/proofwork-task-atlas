@@ -39,8 +39,9 @@ function evaluatePointLocations(
   for (const loc of withPoints) {
     for (const area of worker.serviceAreas) {
       if (area.country !== loc.country) continue;
+      if (!loc.point) continue;
       anySameCountry = true;
-      const d = distanceKm(area.center, loc.point!);
+      const d = distanceKm(area.center, loc.point);
       const withinTask = d <= (loc.maxDistanceKm ?? 0);
       const withinArea = d <= area.radiusKm;
       const candidateOk = withinTask && withinArea;

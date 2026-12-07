@@ -19,6 +19,7 @@ import en from "../i18n/locales/en";
 import sw from "../i18n/locales/sw";
 import { pageMeta } from "../i18n/page-meta";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AuthProvider } from "@/components/workspace/Auth";
 
 function NotFoundComponent() {
   const { t } = useTranslation();
@@ -145,7 +146,7 @@ function RootComponent() {
     <I18nextProvider i18n={i18nInstance}>
       <QueryClientProvider client={queryClient}>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <AuthProvider><Outlet /></AuthProvider>
       </QueryClientProvider>
     </I18nextProvider>
   );
