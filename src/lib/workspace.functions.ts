@@ -16,7 +16,7 @@ export const readWorkspace = createServerFn({method:'POST'}).middleware([require
   const ids=own.data.map(a=>a.task_id);
   q=ids.length ? q.or(`status.eq.open,id.in.(${ids.join(',')})`) : q.eq('status','open');
  }
- if(data.status) q=q.eq('status',data.status);
+ if(data.status) q=q.in('status',data.status.split(','));
  if(data.search) q=q.ilike('title',`%${data.search.replaceAll('%','').replaceAll('_','')}%`);
  const [tasks,settings,areas,projects,assignments,evidence,disputes,audit,users,completed]=await Promise.all([
  q.order('created_at',{ascending:false}).range(data.page*100,data.page*100+99),

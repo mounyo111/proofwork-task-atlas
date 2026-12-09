@@ -37,3 +37,7 @@ use the editor.
 - Public-page SEO uses `publicPageHead` with leaf-only canonicals; keep them self-referencing and relative until a verified production address exists, rather than canonicalising to a preview host. Share images use immutable, optimised copies of the photos displayed on those pages.
 - Early-access enquiry controls are email links using a single shared contact helper, not submission forms; they require visitors to send from their email app and must not imply enrolment or automatic delivery.
 - Unbuilt workspace destinations render shared, explicitly planned preview screens in nested routes; preserve navigation without implying operational workflows, and keep these previews out of search results.
+- Workspace URLs remain public shells with inline sign-in; private data/actions use authenticated server functions and RLS, never public loaders, so SSR exposes no account records.
+- Workspace parents always render Outlet; index leaves own content and noindex metadata, preventing hidden child pages and duplicate canonical links.
+- Pilot task transitions run atomically in task_action with ownership, language, capacity and reviewer-independence checks; unsupported geographic/evidence/payment workflows stay draft-only rather than simulate integrations.
+- Operational translations are typed locale modules merged into the existing per-request i18n resources; keep the cookie language system unchanged.

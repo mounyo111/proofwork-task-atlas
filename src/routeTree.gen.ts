@@ -21,6 +21,7 @@ import { Route as ProductRouteImport } from './routes/product'
 import { Route as RequesterRouteImport } from './routes/requester'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAuditRouteImport } from './routes/admin.audit'
 import { Route as AdminDisputesRouteImport } from './routes/admin.disputes'
 import { Route as AdminEvidenceRouteImport } from './routes/admin.evidence'
@@ -29,6 +30,7 @@ import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminTasksRouteImport } from './routes/admin.tasks'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as AdminVerificationRouteImport } from './routes/admin.verification'
+import { Route as PioneerIndexRouteImport } from './routes/pioneer.index'
 import { Route as PioneerActiveRouteImport } from './routes/pioneer.active'
 import { Route as PioneerCompletedRouteImport } from './routes/pioneer.completed'
 import { Route as PioneerDiscoverRouteImport } from './routes/pioneer.discover'
@@ -37,12 +39,15 @@ import { Route as PioneerEvidenceRouteImport } from './routes/pioneer.evidence'
 import { Route as PioneerReliabilityRouteImport } from './routes/pioneer.reliability'
 import { Route as PioneerServiceAreasRouteImport } from './routes/pioneer.service-areas'
 import { Route as PioneerSettingsRouteImport } from './routes/pioneer.settings'
+import { Route as RequesterIndexRouteImport } from './routes/requester.index'
 import { Route as RequesterEvidenceRouteImport } from './routes/requester.evidence'
 import { Route as RequesterOrganisationRouteImport } from './routes/requester.organisation'
 import { Route as RequesterProjectsRouteImport } from './routes/requester.projects'
 import { Route as RequesterReportsRouteImport } from './routes/requester.reports'
 import { Route as RequesterSettingsRouteImport } from './routes/requester.settings'
 import { Route as RequesterTasksRouteImport } from './routes/requester.tasks'
+import { Route as TasksTaskIdRouteImport } from './routes/tasks.$taskId'
+import { Route as RequesterTasksIndexRouteImport } from './routes/requester.tasks.index'
 import { Route as RequesterTasksNewRouteImport } from './routes/requester.tasks.new'
 
 const IndexRoute = IndexRouteImport.update({
@@ -105,6 +110,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAuditRoute = AdminAuditRouteImport.update({
   id: '/audit',
   path: '/audit',
@@ -144,6 +154,11 @@ const AdminVerificationRoute = AdminVerificationRouteImport.update({
   id: '/verification',
   path: '/verification',
   getParentRoute: () => AdminRoute,
+} as any)
+const PioneerIndexRoute = PioneerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PioneerRoute,
 } as any)
 const PioneerActiveRoute = PioneerActiveRouteImport.update({
   id: '/active',
@@ -185,6 +200,11 @@ const PioneerSettingsRoute = PioneerSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => PioneerRoute,
 } as any)
+const RequesterIndexRoute = RequesterIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RequesterRoute,
+} as any)
 const RequesterEvidenceRoute = RequesterEvidenceRouteImport.update({
   id: '/evidence',
   path: '/evidence',
@@ -214,6 +234,16 @@ const RequesterTasksRoute = RequesterTasksRouteImport.update({
   id: '/tasks',
   path: '/tasks',
   getParentRoute: () => RequesterRoute,
+} as any)
+const TasksTaskIdRoute = TasksTaskIdRouteImport.update({
+  id: '/tasks/$taskId',
+  path: '/tasks/$taskId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequesterTasksIndexRoute = RequesterTasksIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RequesterTasksRoute,
 } as any)
 const RequesterTasksNewRoute = RequesterTasksNewRouteImport.update({
   id: '/new',
@@ -256,19 +286,21 @@ export interface FileRoutesByFullPath {
   '/requester/reports': typeof RequesterReportsRoute
   '/requester/settings': typeof RequesterSettingsRoute
   '/requester/tasks': typeof RequesterTasksRouteWithChildren
+  '/tasks/$taskId': typeof TasksTaskIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/pioneer/': typeof PioneerIndexRoute
+  '/requester/': typeof RequesterIndexRoute
   '/requester/tasks/new': typeof RequesterTasksNewRoute
+  '/requester/tasks/': typeof RequesterTasksIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteWithChildren
   '/ai-agents': typeof AiAgentsRoute
   '/businesses': typeof BusinessesRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/pioneer': typeof PioneerRouteWithChildren
   '/pioneers': typeof PioneersRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
-  '/requester': typeof RequesterRouteWithChildren
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
   '/admin/audit': typeof AdminAuditRoute
@@ -292,8 +324,12 @@ export interface FileRoutesByTo {
   '/requester/projects': typeof RequesterProjectsRoute
   '/requester/reports': typeof RequesterReportsRoute
   '/requester/settings': typeof RequesterSettingsRoute
-  '/requester/tasks': typeof RequesterTasksRouteWithChildren
+  '/tasks/$taskId': typeof TasksTaskIdRoute
+  '/admin': typeof AdminIndexRoute
+  '/pioneer': typeof PioneerIndexRoute
+  '/requester': typeof RequesterIndexRoute
   '/requester/tasks/new': typeof RequesterTasksNewRoute
+  '/requester/tasks': typeof RequesterTasksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -331,7 +367,12 @@ export interface FileRoutesById {
   '/requester/reports': typeof RequesterReportsRoute
   '/requester/settings': typeof RequesterSettingsRoute
   '/requester/tasks': typeof RequesterTasksRouteWithChildren
+  '/tasks/$taskId': typeof TasksTaskIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/pioneer/': typeof PioneerIndexRoute
+  '/requester/': typeof RequesterIndexRoute
   '/requester/tasks/new': typeof RequesterTasksNewRoute
+  '/requester/tasks/': typeof RequesterTasksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -370,19 +411,21 @@ export interface FileRouteTypes {
     | '/requester/reports'
     | '/requester/settings'
     | '/requester/tasks'
+    | '/tasks/$taskId'
+    | '/admin/'
+    | '/pioneer/'
+    | '/requester/'
     | '/requester/tasks/new'
+    | '/requester/tasks/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
     | '/ai-agents'
     | '/businesses'
     | '/how-it-works'
-    | '/pioneer'
     | '/pioneers'
     | '/privacy'
     | '/product'
-    | '/requester'
     | '/sign-in'
     | '/terms'
     | '/admin/audit'
@@ -406,8 +449,12 @@ export interface FileRouteTypes {
     | '/requester/projects'
     | '/requester/reports'
     | '/requester/settings'
-    | '/requester/tasks'
+    | '/tasks/$taskId'
+    | '/admin'
+    | '/pioneer'
+    | '/requester'
     | '/requester/tasks/new'
+    | '/requester/tasks'
   id:
     | '__root__'
     | '/'
@@ -444,7 +491,12 @@ export interface FileRouteTypes {
     | '/requester/reports'
     | '/requester/settings'
     | '/requester/tasks'
+    | '/tasks/$taskId'
+    | '/admin/'
+    | '/pioneer/'
+    | '/requester/'
     | '/requester/tasks/new'
+    | '/requester/tasks/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -460,6 +512,7 @@ export interface RootRouteChildren {
   RequesterRoute: typeof RequesterRouteWithChildren
   SignInRoute: typeof SignInRoute
   TermsRoute: typeof TermsRoute
+  TasksTaskIdRoute: typeof TasksTaskIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -548,6 +601,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/audit': {
       id: '/admin/audit'
       path: '/audit'
@@ -603,6 +663,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/verification'
       preLoaderRoute: typeof AdminVerificationRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/pioneer/': {
+      id: '/pioneer/'
+      path: '/'
+      fullPath: '/pioneer/'
+      preLoaderRoute: typeof PioneerIndexRouteImport
+      parentRoute: typeof PioneerRoute
     }
     '/pioneer/active': {
       id: '/pioneer/active'
@@ -660,6 +727,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PioneerSettingsRouteImport
       parentRoute: typeof PioneerRoute
     }
+    '/requester/': {
+      id: '/requester/'
+      path: '/'
+      fullPath: '/requester/'
+      preLoaderRoute: typeof RequesterIndexRouteImport
+      parentRoute: typeof RequesterRoute
+    }
     '/requester/evidence': {
       id: '/requester/evidence'
       path: '/evidence'
@@ -702,6 +776,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RequesterTasksRouteImport
       parentRoute: typeof RequesterRoute
     }
+    '/tasks/$taskId': {
+      id: '/tasks/$taskId'
+      path: '/tasks/$taskId'
+      fullPath: '/tasks/$taskId'
+      preLoaderRoute: typeof TasksTaskIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/requester/tasks/': {
+      id: '/requester/tasks/'
+      path: '/'
+      fullPath: '/requester/tasks/'
+      preLoaderRoute: typeof RequesterTasksIndexRouteImport
+      parentRoute: typeof RequesterTasksRoute
+    }
     '/requester/tasks/new': {
       id: '/requester/tasks/new'
       path: '/new'
@@ -721,6 +809,7 @@ interface AdminRouteChildren {
   AdminTasksRoute: typeof AdminTasksRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminVerificationRoute: typeof AdminVerificationRoute
+  AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -732,6 +821,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminTasksRoute: AdminTasksRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminVerificationRoute: AdminVerificationRoute,
+  AdminIndexRoute: AdminIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
@@ -745,6 +835,7 @@ interface PioneerRouteChildren {
   PioneerReliabilityRoute: typeof PioneerReliabilityRoute
   PioneerServiceAreasRoute: typeof PioneerServiceAreasRoute
   PioneerSettingsRoute: typeof PioneerSettingsRoute
+  PioneerIndexRoute: typeof PioneerIndexRoute
 }
 
 const PioneerRouteChildren: PioneerRouteChildren = {
@@ -756,6 +847,7 @@ const PioneerRouteChildren: PioneerRouteChildren = {
   PioneerReliabilityRoute: PioneerReliabilityRoute,
   PioneerServiceAreasRoute: PioneerServiceAreasRoute,
   PioneerSettingsRoute: PioneerSettingsRoute,
+  PioneerIndexRoute: PioneerIndexRoute,
 }
 
 const PioneerRouteWithChildren =
@@ -763,10 +855,12 @@ const PioneerRouteWithChildren =
 
 interface RequesterTasksRouteChildren {
   RequesterTasksNewRoute: typeof RequesterTasksNewRoute
+  RequesterTasksIndexRoute: typeof RequesterTasksIndexRoute
 }
 
 const RequesterTasksRouteChildren: RequesterTasksRouteChildren = {
   RequesterTasksNewRoute: RequesterTasksNewRoute,
+  RequesterTasksIndexRoute: RequesterTasksIndexRoute,
 }
 
 const RequesterTasksRouteWithChildren = RequesterTasksRoute._addFileChildren(
@@ -780,6 +874,7 @@ interface RequesterRouteChildren {
   RequesterReportsRoute: typeof RequesterReportsRoute
   RequesterSettingsRoute: typeof RequesterSettingsRoute
   RequesterTasksRoute: typeof RequesterTasksRouteWithChildren
+  RequesterIndexRoute: typeof RequesterIndexRoute
 }
 
 const RequesterRouteChildren: RequesterRouteChildren = {
@@ -789,6 +884,7 @@ const RequesterRouteChildren: RequesterRouteChildren = {
   RequesterReportsRoute: RequesterReportsRoute,
   RequesterSettingsRoute: RequesterSettingsRoute,
   RequesterTasksRoute: RequesterTasksRouteWithChildren,
+  RequesterIndexRoute: RequesterIndexRoute,
 }
 
 const RequesterRouteWithChildren = RequesterRoute._addFileChildren(
@@ -808,6 +904,7 @@ const rootRouteChildren: RootRouteChildren = {
   RequesterRoute: RequesterRouteWithChildren,
   SignInRoute: SignInRoute,
   TermsRoute: TermsRoute,
+  TasksTaskIdRoute: TasksTaskIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -6,11 +6,13 @@ import type { NavKey, Workspace } from "@/config/navigation";
 import type { LanguageCode } from "@/domain/types";
 import en from "@/i18n/locales/en";
 import sw from "@/i18n/locales/sw";
+import operationalEn from "@/i18n/locales/operational/en";
+import operationalSw from "@/i18n/locales/operational/sw";
 
 export function workspacePreviewHead(language: LanguageCode | undefined, workspace: Workspace, section: NavKey, path: string) {
   const messages = language === "sw" ? sw : en;
   const title = `${messages.nav[section]} — ${messages.nav[workspace]} — ProofWork`;
-  const description = messages.pages.common.previewBody;
+  const description = (language === "sw" ? operationalSw : operationalEn).description;
   return {
     meta: [
       { title },

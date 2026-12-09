@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Logo } from "@/components/brand/Logo";
-import { SampleBadge } from "@/components/common/StatusBadges";
+import { SignOutButton } from "@/components/workspace/Auth";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -101,9 +101,9 @@ function SidebarBody({ workspace, onNavigate }: { workspace: Workspace; onNaviga
       <div className="rounded-lg border border-sidebar-border p-3 text-xs text-sidebar-foreground/80">
         <p className="flex items-center gap-1.5 font-medium text-sidebar-accent-foreground">
           <Info className="size-3.5 text-sidebar-primary" aria-hidden />
-          {t("common.previewMode")}
+          {t("operational.pilot")}
         </p>
-        <p className="mt-1 leading-relaxed">{t("common.previewModeHint")}</p>
+        <p className="mt-1 leading-relaxed">{t("operational.pilotNote")}</p>
       </div>
     </div>
   );
@@ -144,11 +144,8 @@ export function WorkspaceShell({ workspace, children }: { workspace: Workspace; 
           </Link>
           </div>
           <div className="ms-auto flex shrink-0 items-center gap-2">
-            <div className="hidden sm:block"><SampleBadge /></div>
+            <SignOutButton className="px-2 text-xs" />
             <LanguageSwitcher />
-            <span className="flex size-8 items-center justify-center rounded-full bg-navy font-mono text-xs font-semibold text-navy-foreground" aria-hidden>
-              {workspace === "pioneer" ? "AW" : workspace === "admin" ? "OP" : "SR"}
-            </span>
           </div>
         </header>
 

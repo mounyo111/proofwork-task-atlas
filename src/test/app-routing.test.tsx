@@ -13,7 +13,7 @@ describe("App routing", () => {
     for (const item of group.items) {
       it(`preserves a destination for ${item.to}`, () => {
         const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-        expect(router.matchRoutes(item.to).at(-1)?.routeId).toBe(item.to);
+        expect(router.matchRoutes(item.to).at(-1)?.pathname.replace(/\/$/, "")).toBe(item.to);
       });
     }
   }

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlannedWorkspacePage, workspacePreviewHead } from "@/components/common/PlannedWorkspacePage";
+import { workspacePreviewHead } from "@/components/common/PlannedWorkspacePage";
+import { OperationalPage } from "@/components/workspace/OperationalPages";
 
 export const Route = createFileRoute("/pioneer/earnings")({
   head: ({ match }) => workspacePreviewHead(match.context.language, "pioneer", "earnings", "/pioneer/earnings"),
@@ -7,5 +8,5 @@ export const Route = createFileRoute("/pioneer/earnings")({
 });
 
 function Page() {
-  return <PlannedWorkspacePage workspace="pioneer" section="earnings" />;
+  return <OperationalPage workspace="pioneer" section="earnings" />;
 }

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { earlyAccessHref } from "@/components/public/contact";
+import { SignOutButton, useWorkspaceAuth } from "@/components/workspace/Auth";
 
 const PUBLIC_LINKS = [
   { to: "/product", key: "product" },
@@ -19,6 +20,7 @@ const PUBLIC_LINKS = [
 
 export function PublicHeader() {
   const { t } = useTranslation();
+  const { user } = useWorkspaceAuth();
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-navy-border bg-navy/95 backdrop-blur">
@@ -40,7 +42,7 @@ export function PublicHeader() {
         <div className="ms-auto flex shrink-0 items-center gap-2">
           <LanguageSwitcher tone="dark" />
           <Button asChild variant="on-navy" size="sm" className="hidden sm:inline-flex">
-            <Link to="/sign-in">{t("nav.signIn")}</Link>
+            <Link to={user ? "/requester/settings" : "/sign-in"}>{t(user ? "nav.account" : "nav.signIn")}</Link>
           </Button>
           <Button asChild variant="accent" size="sm" className="hidden sm:inline-flex">
             <Link to="/requester">{t("nav.getStarted")}</Link>
@@ -63,9 +65,10 @@ export function PublicHeader() {
                     {t(`nav.${l.key}`)}
                   </Link>
                 ))}
-                <Link to="/sign-in" onClick={() => setOpen(false)} className="rounded-md px-3 py-2.5 text-sm hover:bg-muted">
-                  {t("nav.signIn")}
+                <Link to={user ? "/requester/settings" : "/sign-in"} onClick={() => setOpen(false)} className="rounded-md px-3 py-2.5 text-sm hover:bg-muted">
+                  {t(user ? "nav.account" : "nav.signIn")}
                 </Link>
+                <SignOutButton />
                 <Button asChild variant="default" className="mt-2">
                   <Link to="/requester" onClick={() => setOpen(false)}>{t("nav.getStarted")}</Link>
                 </Button>
