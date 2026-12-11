@@ -168,6 +168,31 @@ export type Database = {
           },
         ]
       }
+      pi_identities: {
+        Row: {
+          created_at: string
+          pi_uid: string
+          pi_username: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          pi_uid: string
+          pi_username: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          pi_uid?: string
+          pi_username?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       projects: {
         Row: {
           created_at: string
