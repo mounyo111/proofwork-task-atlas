@@ -44,7 +44,7 @@ export function PublicHeader() {
           <Button asChild variant="on-navy" size="sm" className="hidden sm:inline-flex">
             <Link to={user ? "/requester/settings" : "/sign-in"}>{t(user ? "nav.account" : "nav.signIn")}</Link>
           </Button>
-          <Button asChild variant="accent" size="sm" className="hidden sm:inline-flex">
+          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex border-[#D8D0C3] text-[#351078] hover:bg-[#EAE4D9]">
             <Link to="/requester">{t("nav.getStarted")}</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
