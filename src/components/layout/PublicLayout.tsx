@@ -23,7 +23,7 @@ export function PublicHeader() {
   const { user } = useWorkspaceAuth();
   const [open, setOpen] = useState(false);
   return (
-  <header className="sticky top-0 z-40 border-b border-white/10 bg-[#20252D]/95 backdrop-blur">
+  <header className="sticky top-0 z-40 border-b border-[#D8D0C3] bg-[#F4F1EA]/95 backdrop-blur">
       <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 sm:flex sm:px-6">
         <Link to="/" aria-label="ProofWork" className="min-w-0 shrink-0">
           <Logo tone="light" />
