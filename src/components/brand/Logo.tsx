@@ -5,11 +5,10 @@ import { cn } from "@/lib/utils";
 export function LogoMark({ className }: { className?: string }) {
   return (
     <img
-      src="/proofwork_favicon_512.png"
-      alt=""
-      aria-hidden="true"
-      className={cn("size-7 object-contain", className)}
-    />
+  src="/proofwork_header_logo.png"
+  alt="ProofWork — Plan, Collaborate, Get It Done"
+  className="h-12 w-auto max-w-[260px] object-contain"
+/>
   );
 }
 
