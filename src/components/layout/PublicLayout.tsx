@@ -33,7 +33,7 @@ export function PublicHeader() {
             <Link
               key={l.to}
               to={l.to}
-              className="rounded-md px-2 py-2 text-sm text-[#493A60] transition-colors hover:text-[#351078] data-[status=active]:text-navy-foreground"
+              className="rounded-md px-2 py-2 text-sm text-[#E0E3E8] transition-colors hover:text-white data-[status=active]:text-white"
             >
               {t(`nav.${l.key}`)}
             </Link>
