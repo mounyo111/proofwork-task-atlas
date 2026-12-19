@@ -10,7 +10,7 @@ export function LogoMark({ className }: { className?: string }) {
       aria-hidden="true"
       width={679}
       height={176}
-      className={cn("block h-20 w-20 max-w-full object-contain", className)}
+      className={cn("block h-24 w-24 max-w-full object-contain", className)}
     />
   );
 }
@@ -37,7 +37,7 @@ export function Logo({
         width={679}
         height={176}
         loading="eager"
-        className="block h-20 w-20 shrink-0 object-contain"
+        className="block h-24 w-24 shrink-0 object-contain"
       />
     </span>
   );
