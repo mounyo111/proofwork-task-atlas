@@ -49,7 +49,7 @@ export function PublicHeader() {
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="border-[#D8D0C3] text-[#351078] hover:bg-[#EAE4D9] xl:hidden" aria-label={t("common.menu")}>
+              <Button variant="on-navy" size="icon" className="border-0 xl:hidden" aria-label={t("common.menu")}>
                 <Menu aria-hidden />
               </Button>
             </SheetTrigger>
