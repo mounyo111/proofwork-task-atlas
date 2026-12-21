@@ -41,9 +41,16 @@ export function PublicHeader() {
         </nav>
         <div className="ms-auto flex shrink-0 items-center gap-2">
           <LanguageSwitcher tone="light" />
-          <Button asChild variant="on-navy" size="sm" className="hidden sm:inline-flex">
-            <Link to={user ? "/requester/settings" : "/sign-in"}>{t(user ? "nav.account" : "nav.signIn")}</Link>
-          </Button>
+          <Button
+  asChild
+  variant="outline"
+  size="sm"
+  className="hidden sm:inline-flex border-[#D8D0C3] bg-transparent text-[#172B4D] hover:bg-[#EAE4D9] hover:text-[#159E9A]"
+>
+  <Link to={user ? "/requester/settings" : "/sign-in"}>
+    {t(user ? "nav.account" : "nav.signIn")}
+  </Link>
+</Button>
           <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex border-[#D8D0C3] text-[#351078] hover:bg-[#EAE4D9]">
             <Link to="/requester">{t("nav.getStarted")}</Link>
           </Button>
