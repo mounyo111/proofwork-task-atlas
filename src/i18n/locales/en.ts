@@ -438,8 +438,11 @@ const en = {
     rolePioneer: "I want to complete tasks",
     rolePioneerHint: "Discover eligible work near you.",
     piButton: "Continue with Pi",
-    piUnavailable:
-      "Pi sign-in is not connected yet. It will be added in a dedicated stage using the official Pi SDK documentation. You can explore the workspaces in preview mode.",
+    piUnavailable: "Sign in with your Pi Network account. Pi identity is verified securely on the ProofWork server.",
+    existingAccountNote: "Already have a ProofWork account? Sign in with your existing method first, then link Pi from this page to preserve your workspace records.",
+    linkPi: "Link my Pi account",
+    linkPiNote: "Link your Pi account to this signed-in ProofWork account. This does not merge or replace accounts.",
+    piLinked: "Your Pi account is linked to this ProofWork account.",
     explore: "Explore in preview mode",
   },
   legal: {
