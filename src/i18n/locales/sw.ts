@@ -435,8 +435,11 @@ const sw: Messages = {
     rolePioneer: "Nataka kukamilisha kazi",
     rolePioneerHint: "Gundua kazi unazostahili karibu nawe.",
     piButton: "Endelea na Pi",
-    piUnavailable:
-      "Kuingia kwa Pi bado hakujaunganishwa. Kutaongezwa katika hatua maalum kwa kutumia nyaraka rasmi za Pi SDK. Unaweza kuchunguza maeneo ya kazi katika hali ya onyesho.",
+    piUnavailable: "Ingia kwa kutumia akaunti yako ya Pi Network. Utambulisho wa Pi unathibitishwa kwa usalama kwenye seva ya ProofWork.",
+    existingAccountNote: "Tayari una akaunti ya ProofWork? Ingia kwanza kwa njia yako ya sasa, kisha unganisha Pi kwenye ukurasa huu ili kuhifadhi rekodi zako.",
+    linkPi: "Unganisha akaunti yangu ya Pi",
+    linkPiNote: "Unganisha akaunti yako ya Pi na akaunti hii ya ProofWork. Akaunti hazitaunganishwa wala kubadilishwa.",
+    piLinked: "Akaunti yako ya Pi imeunganishwa na akaunti hii ya ProofWork.",
     explore: "Chunguza katika hali ya onyesho",
   },
   legal: {
