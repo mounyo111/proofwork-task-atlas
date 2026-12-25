@@ -37,7 +37,7 @@ export function Logo({
         width={679}
         height={176}
         loading="eager"
-        className="block h-30 w-30 shrink-0 object-contain"
+        className="block h-38 w-38 shrink-0 object-contain"
       />
     </span>
   );
