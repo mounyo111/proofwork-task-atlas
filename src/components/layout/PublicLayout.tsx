@@ -104,7 +104,14 @@ export function PublicFooter() {
     <footer className="border-t border-navy-border bg-navy text-navy-muted">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Logo tone="light" />
+          <img
+            src="/proofwork_footer_logo_ivory.png"
+            alt="ProofWork — Plan, Collaborate, Get It Done"
+            width={1792}
+            height={1024}
+            loading="eager"
+            className="block h-20 w-auto max-w-full object-contain object-left"
+          />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">{t("brand.principle")}</p>
         </div>
         <div>
