@@ -122,7 +122,7 @@ export function LinkPiButton() {
 }
 
 export function SignInControls() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const isSwahili = i18n.language.toLowerCase().startsWith("sw");
 
   return <div className="max-w-sm space-y-3">
