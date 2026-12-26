@@ -1,4 +1,3 @@
-
 import { cn } from "@/lib/utils";
 
 /** Official ProofWork brand mark. */
@@ -10,7 +9,7 @@ export function LogoMark({ className }: { className?: string }) {
       aria-hidden="true"
       width={679}
       height={176}
-      className={cn("block h-30 w-30 max-w-full object-contain", className)}
+      className={cn("block h-auto w-10 max-w-full object-contain", className)}
     />
   );
 }
@@ -25,10 +24,7 @@ export function Logo({
 }) {
   return (
     <span
-      className={cn(
-        "inline-flex shrink-0 items-center",
-        className
-      )}
+      className={cn("inline-flex min-w-0 shrink-0 items-center", className)}
       data-tone={tone}
     >
       <img
@@ -37,7 +33,7 @@ export function Logo({
         width={679}
         height={176}
         loading="eager"
-        className="block h-38 w-38 shrink-0 object-contain"
+        className="block h-auto w-[150px] max-w-full shrink-0 object-contain sm:w-[170px]"
       />
     </span>
   );
